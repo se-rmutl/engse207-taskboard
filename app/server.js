@@ -98,10 +98,10 @@ app.get("/api/tasks", async (req, res) => {
 // 5.2 สร้างงานใหม่
 app.post("/api/tasks", async (req, res) => {
   try {
-    // กฎ: ต้องมีชื่องาน
+    // กฎ: ชื่องานยาว 3–120 ตัวอักษร หลังตัดช่องว่าง (เพิ่มใน T02)
     const title = (req.body.title || "").trim();
-    if (title === "") {
-      return res.status(400).json({ error: "กรุณาใส่ชื่องาน" });
+    if (title.length < 3 || title.length > 120) {
+      return res.status(400).json({ error: "ชื่องานต้องยาว 3–120 ตัวอักษร" });
     }
     const assigneeId = req.body.assigneeId ? Number(req.body.assigneeId) : null;
 
@@ -121,10 +121,10 @@ app.post("/api/tasks", async (req, res) => {
 // 5.3 แก้ชื่องาน
 app.patch("/api/tasks/:id", async (req, res) => {
   try {
-    // กฎ: ต้องมีชื่องาน (กฎเดียวกับตอนสร้าง แต่เขียนซ้ำไว้อีกที่)
+    // กฎ: ชื่องานยาว 3–120 ตัวอักษร (กฎเดียวกับตอนสร้าง แต่เขียนซ้ำไว้อีกที่)
     const title = (req.body.title || "").trim();
-    if (title === "") {
-      return res.status(400).json({ error: "กรุณาใส่ชื่องาน" });
+    if (title.length < 3 || title.length > 120) {
+      return res.status(400).json({ error: "ชื่องานต้องยาว 3–120 ตัวอักษร" });
     }
 
     const result = await db.query(
