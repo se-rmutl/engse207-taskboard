@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Board · v1 Monolith</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Task Board</h1>
+      <p class="sub">โครงงาน: เว็บสั่งกาแฟล่วงหน้า · ลูกค้า: ร้านกาแฟดอยคำ</p>
+    </div>
+    <span class="ver">v1 Monolith</span>
+  </header>
+
+  <main>
+    <section class="summary" id="summary" aria-live="polite">กำลังโหลดสรุป…</section>
+
+    <form id="task-form" class="task-form" autocomplete="off">
+      <label for="title">งานใหม่</label>
+      <input id="title" name="title" placeholder="เช่น ทำหน้าชำระเงิน">
+      <label for="assignee">ผู้รับผิดชอบ</label>
+      <select id="assignee" name="assignee">
+        <option value="">ยังไม่ระบุ</option>
+      </select>
+      <button type="submit">สร้างงาน</button>
+      <p id="form-error" class="error" role="alert"></p>
+    </form>
+
+    <p id="board-error" class="error banner" role="alert"></p>
+
+    <section class="board">
+      <div class="col" data-status="todo"><h2>ต้องทำ</h2><ul id="list-todo"></ul></div>
+      <div class="col" data-status="doing"><h2>กำลังทำ</h2><ul id="list-doing"></ul></div>
+      <div class="col" data-status="done"><h2>เสร็จแล้ว</h2><ul id="list-done"></ul></div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
