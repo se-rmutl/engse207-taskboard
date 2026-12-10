@@ -1,0 +1,29 @@
+// =====================================================================
+// ชั้น repositories · โมดูล task · คำสั่ง SQL ของตาราง tasks
+// ---------------------------------------------------------------------
+// ไฟล์นี้รู้จัก SQL และ PostgreSQL แต่ไม่รู้กฎของงาน และไม่รู้จัก HTTP
+// คืนข้อมูลเป็น object ธรรมดา ไม่มีสิ่งใดในนี้ตอบ status code
+// =====================================================================
+
+const db = require("../db");
+
+// ดูงานทั้งหมด พร้อมชื่อผู้รับผิดชอบ (มาจาก v1 ส่วนที่ 5.1)
+async function findAll() {
+  const sql = `SELECT t.id, t.title, t.status, t.assignee_id, m.name AS assignee_name, t.created_at
+                 FROM tasks t
+                 LEFT JOIN members m ON m.id = t.assignee_id
+                ORDER BY t.id`;
+  const result = await db.query(sql);
+  return result.rows;
+}
+
+// เพิ่มงานใหม่หนึ่งแถว (มาจาก v1 ส่วนที่ 5.2)
+async function insert(task) {
+  const sql = `INSERT INTO tasks (title, status, assignee_id)
+               VALUES ($1, $2, $3)
+               RETURNING id, title, status, assignee_id, created_at`;
+  const result = await db.query(sql, [task.title, task.status, task.assigneeId]);
+  return result.rows[0];
+}
+
+module.exports = { findAll, insert };

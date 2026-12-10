@@ -1,53 +1,68 @@
-# Task Board · `t03` · ครั้งที่ 3 · v1 Monolith (ต่อจาก T02)
+# Task Board · `t04` · ครั้งที่ 4 · v2 Layered (Modular Monolith)
 
-> branch นี้คือ **starter ของครั้งที่ 3** ตรงกับ tag `v1-monolith-t03` และเป็น **จุดกู้คืน** เมื่อโค้ดทีมพังระหว่าง T03
+> branch นี้คือ **starter ของครั้งที่ 4** · tag `v2-layered` ติดที่ branch นี้หลังผู้สอนสาธิตในห้อง (ไม่ย้ายหลังแจก)
 > ดูทุก branch และวิธีใช้ repo นี้ที่หน้าแผนที่: [branch `main`](https://github.com/se-rmutl/engse207-taskboard)
 
 | | |
 |---|---|
-| ครั้งเรียน | T03 คุณลักษณะคุณภาพและการวิเคราะห์ข้อขัดข้อง |
-| สถาปัตยกรรม | **Monolith** (เหมือน t02) |
-| container | `app` (Node.js + Express) · `db` (PostgreSQL 16) |
-| port | หน้าเว็บและ API http://localhost:3000 · ฐานข้อมูล 5433 |
-| ต่อจาก | [`t02`](https://github.com/se-rmutl/engse207-taskboard/tree/t02) |
-| ครั้งถัดไป | `t04` Layered + Modular Monolith (เปิดเช้าวันเรียน T04) |
+| ครั้งเรียน | T04 Layered และ Modular Monolith |
+| สถาปัตยกรรม | **Layered + Modular Monolith** แยกชั้นในโค้ด แต่ยังเป็น process เดียว ติดตั้งเป็นหน่วยเดียว |
+| container | `app` (Node.js + Express · ชั้น routes / services / repositories ใน `app/src/`) · `db` (PostgreSQL 16) |
+| port | หน้าเว็บและ API http://localhost:3002 · ฐานข้อมูล 5442 (ไม่ชนกับ v1 ที่ 3000/5433 เปิดพร้อมกันได้) |
+| ใน repo ทีม | โฟลเดอร์ `v2-layered/` (โค้ด v1 ย้ายไป `v1-monolith/` ในครั้งนี้) |
+| ต่อจาก | [`t03`](https://github.com/se-rmutl/engse207-taskboard/tree/t03) |
+| ครั้งถัดไป | `t05` Client–Server / N-Tier (เปิดเช้าวันเรียน T05) |
 
-## เปลี่ยนจาก t02
+## เปลี่ยนจาก t03
+
+พฤติกรรมของระบบเหมือน t03 ทุกอย่าง (ตรวจด้วย `tools/check/run.sh` ได้ผลเท่ากัน) ที่เปลี่ยนคือ **โค้ดอยู่ที่ไหน**
 
 | ไฟล์ | เปลี่ยนอะไร |
 |---|---|
-| `app/server.js` | รวมผลของแล็บ T02: กฎชื่องาน 3–120 ตัวอักษร ทั้งตอนสร้างและแก้ชื่อ |
+| `app/server.js` | เหลือแค่ประกอบระบบ: ตั้งค่า Express · เสิร์ฟหน้าเว็บ · log · `/api/health` · ผูก routes · ตัวจัดการ error สุดท้าย |
+| `app/src/routes/` | ใหม่ · ชั้นรับคำขอ `tasks.routes.js` `members.routes.js` อ่าน req เรียก service แล้วตอบ status code |
+| `app/src/services/` | ใหม่ · ชั้นกฎของงาน `task.service.js` `member.service.js` · **กฎชื่องานอยู่ที่เดียว** (`checkTitle`) |
+| `app/src/repositories/` | ใหม่ · ชั้นข้อมูล `task.repository.js` `member.repository.js` · SQL ทั้งหมด |
+| `app/src/db.js` · `app/src/errors.js` | ใหม่ · Pool ที่ใช้ร่วมกัน · `ValidationError` (→ 400) และ `NotFoundError` (→ 404) |
+| `app/src/legacy.routes.js` | ใหม่ · route ที่ **ยังไม่ย้าย** คัดลอกจาก `server.js` ของ v1 ตามเดิมทุกบรรทัด: แก้ชื่องาน · เปลี่ยนสถานะ · ลบงาน · สรุป |
+| `tools/check/run.sh` | ใหม่ · ตรวจพฤติกรรม API 19 กรณีด้วย curl ได้ PASS/FAIL |
+| `docker-compose.yml` · `.env.example` | port เริ่มต้น 3002 และ 5442 |
+| `app/package.json` | nodemon รีสตาร์ตเมื่อแก้ไฟล์ใน `src/` ด้วย |
+| `app/public/index.html` | ป้ายรุ่นเป็น v2 Layered (หน้าเว็บอื่นเหมือนเดิม) |
+| `.taskboard` | บอกคำสั่งรับโค้ดว่าโค้ดของ branch นี้ไปอยู่โฟลเดอร์ `v2-layered/` |
 
-ระบบที่เหลือเหมือน t02 ทุกไฟล์ · ใช้ตัวนี้เป็นจุดเริ่มเมื่อทีมไม่มีผล T02 ที่รันได้
+flow ที่ย้ายแล้ว: ดูงาน · สร้างงาน · รายชื่อสมาชิก · ดูทีละชั้นที่ https://github.com/se-rmutl/engse207-taskboard/compare/t03...t04
 
 ## ในครั้งนี้
 
-- **ผู้สอนสาธิต:** รายงานหนัก (`REPORT_COST_MS`) ทำให้ผู้ใช้อีกคนรอ · ไล่ปัญหาทีละชั้น อาการ → Network → log → ฐานข้อมูล/ค่าตั้ง → ไฟล์และบรรทัด
-- **นักศึกษาทำ:** ส่อง Docker ของระบบที่รันอยู่ (image port network volume) · ทดลองคุณภาพ E1–E5 วัดตัวเลข · การ์ดข้อขัดข้อง · เขียน quality scenario 2 เรื่อง เริ่ม ARCH-01
-- ใบงาน: https://se-rmutl.github.io/engse207/handouts/t03-worksheet.html
-- เอกสาร: https://se-rmutl.github.io/engse207/notes/t03.html
+- **ผู้สอนสาธิต:** เดิน flow "สร้างงาน" ทีละชั้น route → service → repository · ย้าย "แก้ชื่องาน" ออกจาก `legacy.routes.js` สด แล้ว commit `demo:` ลง branch นี้
+- **นักศึกษาทำ:** ย้าย "เปลี่ยนสถานะ" และ "ลบงาน" เข้า service/repository · `tools/check/run.sh` ต้องผ่านเท่าเดิมทั้งก่อนและหลังย้าย · ลูกค้าเปลี่ยนกฎชื่องานเป็น 5–80 นับว่าแก้กี่จุด เทียบกับ T02 · (เสริม) ย้าย "สรุป" แล้ววัดรายงานหนักซ้ำ
+- ใบงาน: https://se-rmutl.github.io/engse207/handouts/t04-worksheet.html
+- เอกสาร: https://se-rmutl.github.io/engse207/notes/t04.html
 
 ## ทดลองบนเครื่อง (ไม่ต้องส่ง)
 
 ```bash
 git clone https://github.com/se-rmutl/engse207-taskboard.git      # ถ้ายังไม่มี
 cd engse207-taskboard
-git switch t03
-docker compose up -d --build
+git switch t04
+docker compose up -d --build     # เปิด http://localhost:3002
+bash tools/check/run.sh          # ต้องได้ PASS 19/19
 ```
 
-ทำพังได้ตามสบาย คืนสภาพด้วย `git restore .` · ปิดด้วย `docker compose down` · รายละเอียดใน [RUN.md](RUN.md)
+ทำพังได้ตามสบาย คืนสภาพด้วย `git restore .` · ปิดด้วย `docker compose down` · แผนที่โค้ดและวิธีย้ายอยู่ใน [RUN.md](RUN.md)
 
-## กู้คืนเมื่อโค้ดทีมพัง
+## รับโค้ดเข้า repo ทีม และกู้คืน
 
-ที่โฟลเดอร์ repo ทีม ดึง `app/` และ `db/` ของจุดเริ่มครั้งที่ 3 มาทับ แล้วจดในบันทึกแล็บว่ากู้คืน
+ที่โฟลเดอร์ราก repo ทีม (คำสั่งเต็มและวิธีตรวจผลอยู่ในใบงาน T04)
 
 ```bash
-mkdir -p /tmp/tb && curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith-t03.tar.gz \
-  | tar -xz -C /tmp/tb --strip-components=1
-cp -R /tmp/tb/app /tmp/tb/db . && rm -rf /tmp/tb
-docker compose up -d --build
+B=https://raw.githubusercontent.com/se-rmutl/engse207-taskboard/main/tools/take.sh
+curl -fsSL $B | bash -s t04                 # ครั้งแรก: ย้าย v1 ที่รากเข้า v1-monolith/ แล้วสร้าง v2-layered/
+curl -fsSL $B | bash -s -- --reset t04      # กู้คืน: เขียนทับ v2-layered/ ด้วย starter นี้ (ถามยืนยันก่อน)
 ```
+
+กู้คืนแล้วให้จดในบันทึกแล็บว่ากู้คืนจาก `t04`
 
 ---
 
