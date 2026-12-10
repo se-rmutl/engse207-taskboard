@@ -1,49 +1,82 @@
-# ENGSE207 Task Board · ระบบกลางของรายวิชา
+# ENGSE207 Task Board · repo กลางของรายวิชา
 
-ระบบจัดการงานของทีมผู้ให้บริการซอฟต์แวร์ขนาดเล็ก ใช้เป็นระบบเดียวตลอดภาคเรียน 2/2569 ของรายวิชา ENGSE207 สถาปัตยกรรมซอฟต์แวร์
-ระบบจะ **โตจากเล็กไปใหญ่** ทีละรุ่น เพื่อให้เห็นว่าสถาปัตยกรรมแต่ละแบบแก้ปัญหาอะไร และสร้างปัญหาใหม่อะไร
+ระบบจัดการงานของทีมผู้ให้บริการซอฟต์แวร์ขนาดเล็ก ใช้ระบบเดียวตลอดภาคเรียน 2/2569 ของรายวิชา ENGSE207 สถาปัตยกรรมซอฟต์แวร์
+ระบบจะ **โตจากเล็กไปใหญ่** ทีละสถาปัตยกรรม เพื่อให้เห็นว่าแต่ละแบบแก้ปัญหาอะไร และสร้างปัญหาใหม่อะไร
+
+repo นี้เก็บ **starter ของแต่ละครั้งเรียน** และสิ่งที่ผู้สอนสาธิตในห้อง **หนึ่ง branch ต่อหนึ่งครั้ง**
+หน้านี้ (`main`) เป็นแผนที่ ไม่มีโค้ดระบบ · เลือก branch ของครั้งที่ต้องการจากเมนู branch ด้านบน หรือจากตารางด้านล่าง
 
 เว็บรายวิชา: https://se-rmutl.github.io/engse207/
 
-## เส้นทางของระบบ
+## branch ของแต่ละครั้ง
 
-| รุ่น (tag) | ครั้งที่ | สถาปัตยกรรม | container | ปัญหาที่จะเห็นเอง |
+| ครั้ง | branch | สถาปัตยกรรม | container | เปิดใช้ |
 |---|---|---|---|---|
-| `v1-monolith` | T02–T03 | Monolith: Express ตัวเดียวทำทุกอย่าง | app + db | กฎซ้ำหลายที่ · งานหนักงานเดียวทำให้ทุกคนช้า · ส่วนเดียวพังทั้งแอปล่ม |
-| `v2-layered` | T04 | Layered + Modular Monolith | app + db | กฎอยู่ที่เดียวแล้ว แต่ยังเป็น process เดียว |
-| `v3-ntier` | T05–T07 | Client–Server / N-Tier (React + API + DB) | web + api + db | ชิ้นส่วนมากขึ้น ต้องจัดการการสื่อสารระหว่าง tier |
-| `v4-cloud` | T08 | N-Tier บน Cloud | เหมือน v3 | config, URL, ค่าใช้จ่าย |
-| `v5-split` | T10 | แยกบริการแรกออกจากระบบ | + 1 บริการ | partial failure, timeout |
-| `v6-event` | T11 | Event-Driven | + broker | ข้อมูลตรงกันช้าลง ไล่ปัญหายากขึ้น |
+| T02 | [`t02`](https://github.com/se-rmutl/engse207-taskboard/tree/t02) | Monolith: Express ตัวเดียวทำทุกอย่าง | app + db | ✅ |
+| T03 | [`t03`](https://github.com/se-rmutl/engse207-taskboard/tree/t03) | Monolith ต่อจาก T02 (รวมผลแก้กฎชื่องาน) | app + db | ✅ |
+| T04 | `t04` | Layered + Modular Monolith | app + db | เช้าวันเรียน T04 |
+| T05–T06 | `t05` `t06` | Client–Server / N-Tier (React + API + DB) | web + api + db | เช้าวันเรียน T05 |
+| T07 | `t07` | N-Tier ต่อจาก T06 | web + api + db | เช้าวันเรียน T07 |
+| T08 | `t08` | N-Tier บน Cloud (Railway) | web + api + db | เช้าวันเรียน T08 |
+| T09 | `t09` | ทางเลือกข้อมูล PostgreSQL / MongoDB | + mongo | เช้าวันเรียน T09 |
+| T10 | `t10` | แยกบริการแรก | + activity | เช้าวันเรียน T10 |
+| T11 | `t11` | Event-Driven | + broker | เช้าวันเรียน T11 |
 
-รุ่นถัดไปจะเพิ่มเมื่อถึงครั้งที่ใช้ ตอนนี้มี `v1-monolith` (เริ่ม T02) และ `v1-monolith-t03` (เริ่ม T03 รวมผลแก้กฎชื่องานของ T02 แล้ว)
+branch ของแต่ละครั้งต่อจากครั้งก่อนเสมอ เทียบได้ว่าเปลี่ยนอะไรที่หน้า compare เช่น
+https://github.com/se-rmutl/engse207-taskboard/compare/t02...t03
 
-## นำโค้ดเข้า repo ทีม (ทำครั้งเดียว)
+## ทดลองเองบนเครื่อง (ไม่ต้องส่ง)
 
-เปิดเทอร์มินัลที่โฟลเดอร์ repo ทีม (Windows ใช้ Ubuntu/WSL 2 · macOS ใช้ Terminal) แล้วรัน
-
-```bash
-curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith.tar.gz \
-  | tar -xz --strip-components=1 --exclude='*/README.md' --exclude='*/.gitignore'
-git status        # ต้องเห็น app/ db/ docker-compose.yml .env.example RUN.md .gitattributes เป็นไฟล์ใหม่
-```
-
-คำสั่งนี้ไม่แตะ `README.md`, `.gitignore`, `docs/`, `individual/` และ `templates/` ของทีม
-จากนั้นทำตาม [RUN.md](RUN.md) แล้ว commit ขึ้น `main` ของทีม
-
-## กู้คืนเมื่อโค้ดพัง
-
-ถ้าโค้ดในทีมเสียจนรันไม่ได้ ให้ดึงรุ่นตั้งต้นของครั้งนั้นมาทับเฉพาะโฟลเดอร์ `app/` และ `db/` แล้วบันทึกในบันทึกแล็บว่ากู้คืนจากรุ่นไหน เช่น กู้เป็นจุดเริ่มของครั้งที่ 3
+repo นี้เป็น public ไม่ต้อง sign in ใช้บน iMac ห้องแล็บได้ทันที ต้องเปิด Docker Desktop ก่อน
 
 ```bash
-mkdir -p /tmp/tb && curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith-t03.tar.gz \
-  | tar -xz -C /tmp/tb --strip-components=1
-cp -R /tmp/tb/app /tmp/tb/db . && rm -rf /tmp/tb
-docker compose up -d --build
+git clone https://github.com/se-rmutl/engse207-taskboard.git
+cd engse207-taskboard
+git switch t03                   # เลือกครั้งที่ต้องการ
+docker compose up -d --build     # วิธีรันและแผนที่โค้ดอยู่ใน RUN.md ของ branch นั้น
 ```
+
+แก้ ทดลอง หรือทำพังได้ตามสบาย ไม่ต้อง commit หรือ push
+เปลี่ยนไปครั้งอื่น: `docker compose down` → `git restore .` (ทิ้งสิ่งที่แก้) → `git switch t04`
+ถ้ารัน repo ทีมรุ่นเดียวกันอยู่ด้วย port จะชนกัน ให้ `docker compose down` อีกฝั่งก่อน
+
+## โค้ดของทีม
+
+งานกลุ่มและงานเดี่ยวอยู่ใน repo ทีม (private) ที่สร้างจาก [engse207-team-template](https://github.com/se-rmutl/engse207-team-template)
+นำโค้ดจาก repo นี้เข้า repo ทีมตามคำสั่งในใบงานของครั้งนั้น ห้ามคัดลอกทั้ง repo เพราะจะทับ README และไฟล์ของทีม
+
+- T02 (P02 · ทำแล้ว): คัดลอก Task Board v1 เข้าราก repo ทีม
+
+  ```bash
+  curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith.tar.gz \
+    | tar -xz --strip-components=1 --exclude='*/README.md' --exclude='*/.gitignore'
+  ```
+
+- กู้คืนเมื่อโค้ดพังใน T03: ดึงจุดเริ่มของครั้งที่ 3 มาทับเฉพาะ `app/` และ `db/` แล้วจดในบันทึกแล็บว่ากู้คืน
+
+  ```bash
+  mkdir -p /tmp/tb && curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith-t03.tar.gz \
+    | tar -xz -C /tmp/tb --strip-components=1
+  cp -R /tmp/tb/app /tmp/tb/db . && rm -rf /tmp/tb
+  docker compose up -d --build
+  ```
+
+- ตั้งแต่ T04: ใช้คำสั่งในใบงาน T04
+
+## tag
+
+tag คือภาพนิ่งของ branch ณ วันแจก ใช้อ้างอิงในใบงานและระบบตรวจงาน ไม่ย้ายหลังเผยแพร่
+
+| tag | ตรงกับ |
+|---|---|
+| `v1-monolith` | `t02` วันแจก |
+| `v1-monolith-t03` | `t03` วันแจก |
+
+ประวัติการเปลี่ยนแต่ละครั้งอยู่ใน [CHANGES.md](CHANGES.md)
 
 ## สำหรับผู้สอน
 
-- ทดสอบรุ่นใหม่ทุกครั้ง: clean clone → `docker compose up -d --build` → seed → กรณีปกติ/ผิดพลาด → restart แล้วข้อมูลยังอยู่
+- ทดสอบ branch ใหม่ทุกครั้ง: clean clone → `docker compose up -d --build` → seed → กรณีปกติ/ผิดพลาด → restart แล้วข้อมูลยังอยู่
 - ก่อนคาบที่ใช้ iMac ห้องแล็บ ดึง image ไว้ล่วงหน้า: `docker pull node:24-alpine` และ `docker pull postgres:16-alpine`
+- push branch ของครั้งถัดไปเช้าวันเรียน · แก้บั๊กหลังแจกที่ branch ที่พบ แล้ว merge ต่อไปยัง branch ถัดไป
 - ห้าม commit ค่าลับจริง ค่าใน `.env.example` เป็นค่าสำหรับเครื่องพัฒนาเท่านั้น
