@@ -1,26 +1,49 @@
-# ENGSE207 Task Board · ระบบกลางของรายวิชา
+# Task Board · `t02` · ครั้งที่ 2 · v1 Monolith
 
-ระบบจัดการงานของทีมผู้ให้บริการซอฟต์แวร์ขนาดเล็ก ใช้เป็นระบบเดียวตลอดภาคเรียน 2/2569 ของรายวิชา ENGSE207 สถาปัตยกรรมซอฟต์แวร์
-ระบบจะ **โตจากเล็กไปใหญ่** ทีละรุ่น เพื่อให้เห็นว่าสถาปัตยกรรมแต่ละแบบแก้ปัญหาอะไร และสร้างปัญหาใหม่อะไร
+> branch นี้คือ **starter ของครั้งที่ 2** ตรงกับ tag `v1-monolith`
+> ดูทุก branch และวิธีใช้ repo นี้ที่หน้าแผนที่: [branch `main`](https://github.com/se-rmutl/engse207-taskboard)
 
-เว็บรายวิชา: https://se-rmutl.github.io/engse207/
+| | |
+|---|---|
+| ครั้งเรียน | T02 ความรับผิดชอบขององค์ประกอบและเส้นทางข้อมูล |
+| สถาปัตยกรรม | **Monolith** · Express ตัวเดียวเสิร์ฟหน้าเว็บ รับ API ตรวจกฎของงาน และเขียน SQL อยู่ในไฟล์เดียว |
+| container | `app` (Node.js + Express) · `db` (PostgreSQL 16) |
+| port | หน้าเว็บและ API http://localhost:3000 · ฐานข้อมูล 5433 |
+| ต่อจาก | — (รุ่นแรก) |
+| ครั้งถัดไป | [`t03`](https://github.com/se-rmutl/engse207-taskboard/tree/t03) |
 
-## เส้นทางของระบบ
+## ในครั้งนี้
 
-| รุ่น (tag) | ครั้งที่ | สถาปัตยกรรม | container | ปัญหาที่จะเห็นเอง |
-|---|---|---|---|---|
-| `v1-monolith` | T02–T03 | Monolith: Express ตัวเดียวทำทุกอย่าง | app + db | กฎซ้ำหลายที่ · งานหนักงานเดียวทำให้ทุกคนช้า · ส่วนเดียวพังทั้งแอปล่ม |
-| `v2-layered` | T04 | Layered + Modular Monolith | app + db | กฎอยู่ที่เดียวแล้ว แต่ยังเป็น process เดียว |
-| `v3-ntier` | T05–T07 | Client–Server / N-Tier (React + API + DB) | web + api + db | ชิ้นส่วนมากขึ้น ต้องจัดการการสื่อสารระหว่าง tier |
-| `v4-cloud` | T08 | N-Tier บน Cloud | เหมือน v3 | config, URL, ค่าใช้จ่าย |
-| `v5-split` | T10 | แยกบริการแรกออกจากระบบ | + 1 บริการ | partial failure, timeout |
-| `v6-event` | T11 | Event-Driven | + broker | ข้อมูลตรงกันช้าลง ไล่ปัญหายากขึ้น |
+- **ผู้สอนสาธิต:** ตามคำขอ "สร้างงาน" จากหน้าจอถึงฐานข้อมูล ด้วย Network panel คู่กับ `docker compose logs -f app`
+- **นักศึกษาทำ:** ทายก่อนรันแล้วดูของจริง · รับคำขอกฎใหม่จากลูกค้า หาให้ครบทุกที่ที่ต้องแก้ แล้วทดสอบ · อ่าน `git diff` เป็นคู่
+- ใบงาน: https://se-rmutl.github.io/engse207/handouts/t02-worksheet.html
+- เอกสาร: https://se-rmutl.github.io/engse207/notes/t02.html
 
-รุ่นถัดไปจะเพิ่มเมื่อถึงครั้งที่ใช้ ตอนนี้มี `v1-monolith` (เริ่ม T02) และ `v1-monolith-t03` (เริ่ม T03 รวมผลแก้กฎชื่องานของ T02 แล้ว)
+## ในโฟลเดอร์มีอะไร
 
-## นำโค้ดเข้า repo ทีม (ทำครั้งเดียว)
+```
+docker-compose.yml   2 container: app และ db
+.env.example         ค่าตั้งต้น คัดลอกเป็น .env ถ้าต้องการแก้
+app/server.js        แอปทั้งหมดอยู่ในไฟล์นี้: หน้าเว็บ + API + กฎของงาน + SQL
+app/public/          index.html · app.js (event → fetch → render) · style.css
+db/init/             01-schema.sql (members projects tasks) · 02-seed.sql (สมาชิก 4 คน งาน 7 งาน)
+RUN.md               วิธีรัน คำสั่งที่ใช้บ่อย แผนที่โค้ด และการกู้คืน
+```
 
-เปิดเทอร์มินัลที่โฟลเดอร์ repo ทีม (Windows ใช้ Ubuntu/WSL 2 · macOS ใช้ Terminal) แล้วรัน
+## ทดลองบนเครื่อง (ไม่ต้องส่ง)
+
+```bash
+git clone https://github.com/se-rmutl/engse207-taskboard.git
+cd engse207-taskboard
+git switch t02
+docker compose up -d --build     # ครั้งแรก 2–5 นาที
+```
+
+เปิด http://localhost:3000 ต้องเห็นบอร์ด 3 คอลัมน์และงานตัวอย่าง 7 งาน · รายละเอียดใน [RUN.md](RUN.md)
+
+## นำเข้า repo ทีม (P02 · ทำครั้งเดียว)
+
+ที่โฟลเดอร์ repo ทีม (Windows ใช้ Ubuntu/WSL 2 · macOS ใช้ Terminal)
 
 ```bash
 curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith.tar.gz \
@@ -28,22 +51,8 @@ curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-m
 git status        # ต้องเห็น app/ db/ docker-compose.yml .env.example RUN.md .gitattributes เป็นไฟล์ใหม่
 ```
 
-คำสั่งนี้ไม่แตะ `README.md`, `.gitignore`, `docs/`, `individual/` และ `templates/` ของทีม
-จากนั้นทำตาม [RUN.md](RUN.md) แล้ว commit ขึ้น `main` ของทีม
+คำสั่งนี้ไม่แตะ `README.md` `.gitignore` `docs/` `individual/` และ `templates/` ของทีม · ห้ามคัดลอกทั้ง repo
 
-## กู้คืนเมื่อโค้ดพัง
+---
 
-ถ้าโค้ดในทีมเสียจนรันไม่ได้ ให้ดึงรุ่นตั้งต้นของครั้งนั้นมาทับเฉพาะโฟลเดอร์ `app/` และ `db/` แล้วบันทึกในบันทึกแล็บว่ากู้คืนจากรุ่นไหน เช่น กู้เป็นจุดเริ่มของครั้งที่ 3
-
-```bash
-mkdir -p /tmp/tb && curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith-t03.tar.gz \
-  | tar -xz -C /tmp/tb --strip-components=1
-cp -R /tmp/tb/app /tmp/tb/db . && rm -rf /tmp/tb
-docker compose up -d --build
-```
-
-## สำหรับผู้สอน
-
-- ทดสอบรุ่นใหม่ทุกครั้ง: clean clone → `docker compose up -d --build` → seed → กรณีปกติ/ผิดพลาด → restart แล้วข้อมูลยังอยู่
-- ก่อนคาบที่ใช้ iMac ห้องแล็บ ดึง image ไว้ล่วงหน้า: `docker pull node:24-alpine` และ `docker pull postgres:16-alpine`
-- ห้าม commit ค่าลับจริง ค่าใน `.env.example` เป็นค่าสำหรับเครื่องพัฒนาเท่านั้น
+ENGSE207 สถาปัตยกรรมซอฟต์แวร์ · ภาค 2/2569 · มทร.ล้านนา · https://se-rmutl.github.io/engse207/
