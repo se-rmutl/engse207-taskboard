@@ -1,39 +1,46 @@
-# ENGSE207 Task Board · ระบบกลางของรายวิชา
+# Task Board · `t03` · ครั้งที่ 3 · v1 Monolith (ต่อจาก T02)
 
-ระบบจัดการงานของทีมผู้ให้บริการซอฟต์แวร์ขนาดเล็ก ใช้เป็นระบบเดียวตลอดภาคเรียน 2/2569 ของรายวิชา ENGSE207 สถาปัตยกรรมซอฟต์แวร์
-ระบบจะ **โตจากเล็กไปใหญ่** ทีละรุ่น เพื่อให้เห็นว่าสถาปัตยกรรมแต่ละแบบแก้ปัญหาอะไร และสร้างปัญหาใหม่อะไร
+> branch นี้คือ **starter ของครั้งที่ 3** ตรงกับ tag `v1-monolith-t03` และเป็น **จุดกู้คืน** เมื่อโค้ดทีมพังระหว่าง T03
+> ดูทุก branch และวิธีใช้ repo นี้ที่หน้าแผนที่: [branch `main`](https://github.com/se-rmutl/engse207-taskboard)
 
-เว็บรายวิชา: https://se-rmutl.github.io/engse207/
+| | |
+|---|---|
+| ครั้งเรียน | T03 คุณลักษณะคุณภาพและการวิเคราะห์ข้อขัดข้อง |
+| สถาปัตยกรรม | **Monolith** (เหมือน t02) |
+| container | `app` (Node.js + Express) · `db` (PostgreSQL 16) |
+| port | หน้าเว็บและ API http://localhost:3000 · ฐานข้อมูล 5433 |
+| ต่อจาก | [`t02`](https://github.com/se-rmutl/engse207-taskboard/tree/t02) |
+| ครั้งถัดไป | `t04` Layered + Modular Monolith (เปิดเช้าวันเรียน T04) |
 
-## เส้นทางของระบบ
+## เปลี่ยนจาก t02
 
-| รุ่น (tag) | ครั้งที่ | สถาปัตยกรรม | container | ปัญหาที่จะเห็นเอง |
-|---|---|---|---|---|
-| `v1-monolith` | T02–T03 | Monolith: Express ตัวเดียวทำทุกอย่าง | app + db | กฎซ้ำหลายที่ · งานหนักงานเดียวทำให้ทุกคนช้า · ส่วนเดียวพังทั้งแอปล่ม |
-| `v2-layered` | T04 | Layered + Modular Monolith | app + db | กฎอยู่ที่เดียวแล้ว แต่ยังเป็น process เดียว |
-| `v3-ntier` | T05–T07 | Client–Server / N-Tier (React + API + DB) | web + api + db | ชิ้นส่วนมากขึ้น ต้องจัดการการสื่อสารระหว่าง tier |
-| `v4-cloud` | T08 | N-Tier บน Cloud | เหมือน v3 | config, URL, ค่าใช้จ่าย |
-| `v5-split` | T10 | แยกบริการแรกออกจากระบบ | + 1 บริการ | partial failure, timeout |
-| `v6-event` | T11 | Event-Driven | + broker | ข้อมูลตรงกันช้าลง ไล่ปัญหายากขึ้น |
+| ไฟล์ | เปลี่ยนอะไร |
+|---|---|
+| `app/server.js` | รวมผลของแล็บ T02: กฎชื่องาน 3–120 ตัวอักษร ทั้งตอนสร้างและแก้ชื่อ |
 
-รุ่นถัดไปจะเพิ่มเมื่อถึงครั้งที่ใช้ ตอนนี้มี `v1-monolith` (เริ่ม T02) และ `v1-monolith-t03` (เริ่ม T03 รวมผลแก้กฎชื่องานของ T02 แล้ว)
+ระบบที่เหลือเหมือน t02 ทุกไฟล์ · ใช้ตัวนี้เป็นจุดเริ่มเมื่อทีมไม่มีผล T02 ที่รันได้
 
-## นำโค้ดเข้า repo ทีม (ทำครั้งเดียว)
+## ในครั้งนี้
 
-เปิดเทอร์มินัลที่โฟลเดอร์ repo ทีม (Windows ใช้ Ubuntu/WSL 2 · macOS ใช้ Terminal) แล้วรัน
+- **ผู้สอนสาธิต:** รายงานหนัก (`REPORT_COST_MS`) ทำให้ผู้ใช้อีกคนรอ · ไล่ปัญหาทีละชั้น อาการ → Network → log → ฐานข้อมูล/ค่าตั้ง → ไฟล์และบรรทัด
+- **นักศึกษาทำ:** ส่อง Docker ของระบบที่รันอยู่ (image port network volume) · ทดลองคุณภาพ E1–E5 วัดตัวเลข · การ์ดข้อขัดข้อง · เขียน quality scenario 2 เรื่อง เริ่ม ARCH-01
+- ใบงาน: https://se-rmutl.github.io/engse207/handouts/t03-worksheet.html
+- เอกสาร: https://se-rmutl.github.io/engse207/notes/t03.html
+
+## ทดลองบนเครื่อง (ไม่ต้องส่ง)
 
 ```bash
-curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith.tar.gz \
-  | tar -xz --strip-components=1 --exclude='*/README.md' --exclude='*/.gitignore'
-git status        # ต้องเห็น app/ db/ docker-compose.yml .env.example RUN.md .gitattributes เป็นไฟล์ใหม่
+git clone https://github.com/se-rmutl/engse207-taskboard.git      # ถ้ายังไม่มี
+cd engse207-taskboard
+git switch t03
+docker compose up -d --build
 ```
 
-คำสั่งนี้ไม่แตะ `README.md`, `.gitignore`, `docs/`, `individual/` และ `templates/` ของทีม
-จากนั้นทำตาม [RUN.md](RUN.md) แล้ว commit ขึ้น `main` ของทีม
+ทำพังได้ตามสบาย คืนสภาพด้วย `git restore .` · ปิดด้วย `docker compose down` · รายละเอียดใน [RUN.md](RUN.md)
 
-## กู้คืนเมื่อโค้ดพัง
+## กู้คืนเมื่อโค้ดทีมพัง
 
-ถ้าโค้ดในทีมเสียจนรันไม่ได้ ให้ดึงรุ่นตั้งต้นของครั้งนั้นมาทับเฉพาะโฟลเดอร์ `app/` และ `db/` แล้วบันทึกในบันทึกแล็บว่ากู้คืนจากรุ่นไหน เช่น กู้เป็นจุดเริ่มของครั้งที่ 3
+ที่โฟลเดอร์ repo ทีม ดึง `app/` และ `db/` ของจุดเริ่มครั้งที่ 3 มาทับ แล้วจดในบันทึกแล็บว่ากู้คืน
 
 ```bash
 mkdir -p /tmp/tb && curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith-t03.tar.gz \
@@ -42,8 +49,6 @@ cp -R /tmp/tb/app /tmp/tb/db . && rm -rf /tmp/tb
 docker compose up -d --build
 ```
 
-## สำหรับผู้สอน
+---
 
-- ทดสอบรุ่นใหม่ทุกครั้ง: clean clone → `docker compose up -d --build` → seed → กรณีปกติ/ผิดพลาด → restart แล้วข้อมูลยังอยู่
-- ก่อนคาบที่ใช้ iMac ห้องแล็บ ดึง image ไว้ล่วงหน้า: `docker pull node:24-alpine` และ `docker pull postgres:16-alpine`
-- ห้าม commit ค่าลับจริง ค่าใน `.env.example` เป็นค่าสำหรับเครื่องพัฒนาเท่านั้น
+ENGSE207 สถาปัตยกรรมซอฟต์แวร์ · ภาค 2/2569 · มทร.ล้านนา · https://se-rmutl.github.io/engse207/
