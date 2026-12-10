@@ -26,4 +26,13 @@ async function insert(task) {
   return result.rows[0];
 }
 
-module.exports = { findAll, insert };
+// แก้ชื่องาน คืนงานที่แก้แล้ว หรือ null ถ้าไม่มีงานนี้ (มาจาก v1 ส่วนที่ 5.3)
+async function updateTitle(id, title) {
+  const sql = `UPDATE tasks SET title = $1, updated_at = now()
+                WHERE id = $2
+                RETURNING id, title, status, assignee_id`;
+  const result = await db.query(sql, [title, id]);
+  return result.rows[0] || null;
+}
+
+module.exports = { findAll, insert, updateTitle };

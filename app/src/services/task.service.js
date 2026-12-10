@@ -7,7 +7,7 @@
 // =====================================================================
 
 const taskRepository = require("../repositories/task.repository");
-const { ValidationError } = require("../errors");
+const { ValidationError, NotFoundError } = require("../errors");
 
 // ---------------------------------------------------------------------
 // กฎชื่องาน · ที่เดียวในระบบ
@@ -41,4 +41,13 @@ async function createTask(input) {
   return taskRepository.insert({ title, status: "todo", assigneeId });
 }
 
-module.exports = { listTasks, createTask };
+async function renameTask(id, input) {
+  const title = checkTitle(input.title);          // กฎเดียวกับตอนสร้าง เรียกฟังก์ชันเดิม ไม่เขียนซ้ำ
+  const task = await taskRepository.updateTitle(id, title);
+  if (!task) {
+    throw new NotFoundError("ไม่พบงานนี้");
+  }
+  return task;
+}
+
+module.exports = { listTasks, createTask, renameTask };

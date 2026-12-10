@@ -18,31 +18,6 @@ const db = require("./db");
 
 const router = express.Router();
 
-// 5.3 แก้ชื่องาน
-router.patch("/api/tasks/:id", async (req, res) => {
-  try {
-    // กฎ: ชื่องานยาว 3–120 ตัวอักษร (กฎเดียวกับตอนสร้าง แต่เขียนซ้ำไว้อีกที่)
-    const title = (req.body.title || "").trim();
-    if (title.length < 3 || title.length > 120) {
-      return res.status(400).json({ error: "ชื่องานต้องยาว 3–120 ตัวอักษร" });
-    }
-
-    const result = await db.query(
-      `UPDATE tasks SET title = $1, updated_at = now()
-        WHERE id = $2
-        RETURNING id, title, status, assignee_id`,
-      [title, req.params.id]
-    );
-    if (result.rowCount === 0) {
-      return res.status(404).json({ error: "ไม่พบงานนี้" });
-    }
-    res.json(result.rows[0]);
-  } catch (err) {
-    console.error("[api] PATCH /api/tasks/:id failed:", err.message);
-    res.status(500).json({ error: "เกิดข้อผิดพลาดในระบบ" });
-  }
-});
-
 // 5.4 เปลี่ยนสถานะงาน todo → doing → done
 router.patch("/api/tasks/:id/status", async (req, res) => {
   try {

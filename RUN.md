@@ -80,7 +80,7 @@ error ใต้ฟอร์ม   ◄── 400 {"error": ...}     ◄── thro
 | GET | `/api/members` | รายชื่อสมาชิก | 200 | `members.routes.js` |
 | GET | `/api/tasks` | งานทั้งหมดพร้อมชื่อผู้รับผิดชอบ | 200 | `tasks.routes.js` |
 | POST | `/api/tasks` | สร้างงาน `{ "title": "...", "assigneeId": 2 }` | 201 · 400 | `tasks.routes.js` |
-| PATCH | `/api/tasks/:id` | แก้ชื่องาน `{ "title": "..." }` | 200 · 400 · 404 | `legacy.routes.js` (ผู้สอนย้ายในห้อง) |
+| PATCH | `/api/tasks/:id` | แก้ชื่องาน `{ "title": "..." }` | 200 · 400 · 404 | `tasks.routes.js` (ผู้สอนย้ายในห้อง) |
 | PATCH | `/api/tasks/:id/status` | เปลี่ยนสถานะ `{ "status": "doing" }` | 200 · 400 · 404 · 500 | `legacy.routes.js` (รอย้าย) |
 | DELETE | `/api/tasks/:id` | ลบงาน (ห้ามลบงานที่กำลังทำ) | 204 · 400 · 404 | `legacy.routes.js` (รอย้าย) |
 | GET | `/api/summary` | จำนวนงานแต่ละสถานะและงานค้างรายคน | 200 | `legacy.routes.js` (รอย้าย) |

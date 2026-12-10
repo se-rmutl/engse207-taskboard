@@ -8,7 +8,7 @@
 
 const express = require("express");
 const taskService = require("../services/task.service");
-const { ValidationError } = require("../errors");
+const { ValidationError, NotFoundError } = require("../errors");
 
 const router = express.Router();
 
@@ -33,6 +33,23 @@ router.post("/tasks", async (req, res) => {
       return res.status(400).json({ error: err.message });
     }
     console.error("[api] POST /api/tasks failed:", err.message);
+    res.status(500).json({ error: "เกิดข้อผิดพลาดในระบบ" });
+  }
+});
+
+// แก้ชื่องาน
+router.patch("/tasks/:id", async (req, res) => {
+  try {
+    const task = await taskService.renameTask(req.params.id, req.body);
+    res.json(task);
+  } catch (err) {
+    if (err instanceof ValidationError) {
+      return res.status(400).json({ error: err.message });
+    }
+    if (err instanceof NotFoundError) {
+      return res.status(404).json({ error: err.message });
+    }
+    console.error("[api] PATCH /api/tasks/:id failed:", err.message);
     res.status(500).json({ error: "เกิดข้อผิดพลาดในระบบ" });
   }
 });

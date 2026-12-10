@@ -56,7 +56,7 @@ app.get("/api/health", async (req, res) => {
 // ---------------------------------------------------------------------
 // ส่วนที่ 3 · ผูก routes ของแต่ละโมดูล
 // ---------------------------------------------------------------------
-app.use("/api", tasksRoutes);     // GET POST /api/tasks
+app.use("/api", tasksRoutes);     // GET POST /api/tasks · PATCH /api/tasks/:id
 app.use("/api", membersRoutes);   // GET /api/members
 app.use(legacyRoutes);            // ส่วนที่ยังไม่ย้าย (URL เต็ม /api/...) · ย้ายครบแล้วลบบรรทัดนี้
 
