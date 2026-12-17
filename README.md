@@ -15,7 +15,7 @@ repo นี้เก็บ **starter ของแต่ละครั้งเ�
 |---|---|---|---|---|
 | T02 | [`t02`](https://github.com/se-rmutl/engse207-taskboard/tree/t02) | Monolith: Express ตัวเดียวทำทุกอย่าง | app + db | ✅ |
 | T03 | [`t03`](https://github.com/se-rmutl/engse207-taskboard/tree/t03) | Monolith ต่อจาก T02 (รวมผลแก้กฎชื่องาน) | app + db | ✅ |
-| T04 | `t04` | Layered + Modular Monolith | app + db | เช้าวันเรียน T04 |
+| T04 | [`t04`](https://github.com/se-rmutl/engse207-taskboard/tree/t04) | Layered + Modular Monolith: แยกชั้น routes · services · repositories ในโปรแกรมเดียว | app + db | ✅ |
 | T05–T06 | `t05` `t06` | Client–Server / N-Tier (React + API + DB) | web + api + db | เช้าวันเรียน T05 |
 | T07 | `t07` | N-Tier ต่อจาก T06 | web + api + db | เช้าวันเรียน T07 |
 | T08 | `t08` | N-Tier บน Cloud (Railway) | web + api + db | เช้าวันเรียน T08 |
@@ -62,7 +62,16 @@ docker compose up -d --build     # วิธีรันและแผนที
   docker compose up -d --build
   ```
 
-- ตั้งแต่ T04: ใช้คำสั่งในใบงาน T04
+- T04: ตัวแทนทีมสร้างโฟลเดอร์ `v2-layered/` ที่ราก repo ทีม (โค้ด v1 อยู่ที่รากตามเดิม) แล้วคนอื่น `git pull` · วิธีตรวจผลอยู่ในใบงาน T04
+
+  ```bash
+  mkdir -p v2-layered
+  curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v2-layered.tar.gz \
+    | tar -xz -C v2-layered --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
+  git add v2-layered && git commit -m "t04: เพิ่มโค้ด Task Board v2 layered" && git push
+  ```
+
+  กู้คืนเมื่อโค้ดใน `v2-layered/` พัง: ลอง `git restore v2-layered` ก่อน ถ้ายังไม่ได้ ให้รันบรรทัด `curl … | tar …` ซ้ำ แล้วจดในบันทึกแล็บ
 
 ## tag
 
@@ -73,6 +82,7 @@ branch เดินหน้าต่อได้ (เช่น ปรับ REA
 |---|---|
 | `v1-monolith` | `t02` วันแจก |
 | `v1-monolith-t03` | `t03` วันแจก |
+| `v2-layered` | `t04` วันแจก (รวมผลที่ผู้สอนสาธิตย้าย "แก้ชื่องาน" แล้ว) |
 
 ประวัติการเปลี่ยนแต่ละครั้งอยู่ใน [CHANGES.md](CHANGES.md)
 

@@ -1,5 +1,13 @@
 # ประวัติการเปลี่ยนแปลง
 
+## t04 · tag `v2-layered` · 17 ธ.ค. 2569
+
+- Task Board v2 Layered + Modular Monolith: `app/server.js` เหลือแค่ประกอบระบบ · ชั้น `app/src/routes` `services` `repositories` · `errors.js` `db.js`
+- กฎชื่องานอยู่ที่เดียวใน `task.service.js` · route ที่ยังไม่ย้าย (เปลี่ยนสถานะ ลบงาน สรุป) อยู่ใน `legacy.routes.js` ตามเดิม
+- รวมผลที่ผู้สอนสาธิตแล้ว: ย้าย "แก้ชื่องาน" เข้า service/repository · commit ก่อนสาธิตคือ `47f275d`
+- `tools/check/run.sh` ตรวจพฤติกรรม API 19 กรณี · port 3002/5442 ไม่ชนกับ v1
+- ทีมรับโค้ดเป็นโฟลเดอร์ `v2-layered/` · v1 อยู่ที่ราก repo ทีมตามเดิม
+
 ## 10 ธ.ค. 2569 · README ของแต่ละ branch
 
 - `t02` และ `t03` มี README ของครั้งนั้น: branch นี้คืออะไร เปลี่ยนอะไรจากครั้งก่อน ทำอะไรในห้อง วิธีลองบนเครื่อง
