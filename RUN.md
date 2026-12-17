@@ -33,7 +33,7 @@ bash tools/check/run.sh          # ต้องได้ PASS 19/19
 ```
 
 เปิด http://localhost:3002 ต้องเห็นบอร์ดเหมือน v1 ป้ายมุมขวาบนเขียนว่า v2 Layered
-ถ้า v1 (`v1-monolith/`) เปิดอยู่ด้วย ใช้ได้พร้อมกัน v1 อยู่ที่ http://localhost:3000
+ถ้า v1 (ที่รากของ repo ทีม) เปิดอยู่ด้วย ใช้ได้พร้อมกัน v1 อยู่ที่ http://localhost:3000
 
 ## 3. คำสั่งที่ใช้บ่อย
 
@@ -105,7 +105,7 @@ error ใต้ฟอร์ม   ◄── 400 {"error": ...}     ◄── thro
 ```bash
 bash tools/check/run.sh                                  # ระบบในโฟลเดอร์นี้ (port จาก .env หรือ .env.example)
 BASE=http://localhost:3000 bash tools/check/run.sh       # ระบบที่ port อื่น เช่น v1
-TITLE_MIN=5 TITLE_MAX=80 bash tools/check/run.sh         # เมื่อลูกค้าเปลี่ยนกฎชื่องาน
+TITLE_MIN=5 TITLE_MAX=80 bash tools/check/run.sh         # เมื่อหัวหน้าทีมขอเปลี่ยนกฎชื่องาน (QS-1)
 ```
 
 ได้ `FAIL` ให้ดูบรรทัดนั้นว่าได้ status อะไร แล้วไล่ต่อใน `docker compose logs -f app`
@@ -123,12 +123,13 @@ TITLE_MIN=5 TITLE_MAX=80 bash tools/check/run.sh         # เมื่อลู
 
 ## 9. กู้คืนเมื่อโค้ดพังจนกลับไม่ถูก
 
-ลอง `git restore <ไฟล์>` ก่อน ถ้ายังไม่ได้ ที่โฟลเดอร์ราก repo ทีม
+ลอง `git restore <ไฟล์>` หรือ `git restore v2-layered` ก่อน ถ้ายังไม่ได้ ที่โฟลเดอร์ราก repo ทีม
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/se-rmutl/engse207-taskboard/main/tools/take.sh | bash -s -- --reset t04
+curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v2-layered.tar.gz \
+  | tar -xz -C v2-layered --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
 ```
 
-คำสั่งนี้เขียนทับเฉพาะ `v2-layered/` ด้วย starter ของครั้งที่ 4 (ถามยืนยันก่อน) แล้วจดในบันทึกแล็บว่ากู้คืน
+คำสั่งนี้เขียนทับไฟล์ของ starter ใน `v2-layered/` (ไฟล์ที่ทีมสร้างเพิ่มยังอยู่) แล้วจดในบันทึกแล็บว่ากู้คืน
 
 ห้าม commit ไฟล์ `.env` และโฟลเดอร์ `node_modules` (`.gitignore` ของ repo ทีมกันไว้แล้ว)
