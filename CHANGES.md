@@ -1,5 +1,13 @@
 # ประวัติการเปลี่ยนแปลง
 
+## t05 · 24 ธ.ค. 2569
+
+- Task Board v3 N-Tier: `web/` (React + Vite) · `api/` (Express สามชั้น ย้ายครบทุก route) · `db/` · port 5173 / 3003 / 5443
+- api อนุญาต CORS ด้วย `CORS_ORIGIN` · หน้าเว็บรู้ที่อยู่ของ api จาก `VITE_API_URL`
+- เปลี่ยนสถานะเป็นค่าที่ระบบไม่รู้จัก ตอบ 400 (v1 และ v2 ตอบ 500)
+- `tools/check/run.sh` 20 กรณี เพิ่มกรณี CORS
+- ทีมรับโค้ดเป็นโฟลเดอร์ `v3-ntier/`
+
 ## t04 · tag `v2-layered` · 17 ธ.ค. 2569
 
 - Task Board v2 Layered + Modular Monolith: `app/server.js` เหลือแค่ประกอบระบบ · ชั้น `app/src/routes` `services` `repositories` · `errors.js` `db.js`
