@@ -54,4 +54,38 @@ router.patch("/tasks/:id", async (req, res) => {
   }
 });
 
+// เปลี่ยนสถานะงาน todo → doing → done
+router.patch("/tasks/:id/status", async (req, res) => {
+  try {
+    const task = await taskService.changeStatus(req.params.id, req.body);
+    res.json(task);
+  } catch (err) {
+    if (err instanceof ValidationError) {
+      return res.status(400).json({ error: err.message });
+    }
+    if (err instanceof NotFoundError) {
+      return res.status(404).json({ error: err.message });
+    }
+    console.error("[api] PATCH /api/tasks/:id/status failed:", err.message);
+    res.status(500).json({ error: "เกิดข้อผิดพลาดในระบบ" });
+  }
+});
+
+// ลบงาน
+router.delete("/tasks/:id", async (req, res) => {
+  try {
+    await taskService.deleteTask(req.params.id);
+    res.status(204).end();
+  } catch (err) {
+    if (err instanceof ValidationError) {
+      return res.status(400).json({ error: err.message });
+    }
+    if (err instanceof NotFoundError) {
+      return res.status(404).json({ error: err.message });
+    }
+    console.error("[api] DELETE /api/tasks/:id failed:", err.message);
+    res.status(500).json({ error: "เกิดข้อผิดพลาดในระบบ" });
+  }
+});
+
 module.exports = router;

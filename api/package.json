@@ -1,7 +1,7 @@
 {
-  "name": "engse207-taskboard",
-  "version": "2.0.0",
-  "description": "ENGSE207 Task Board · v2 Layered (Express + PostgreSQL)",
+  "name": "engse207-taskboard-api",
+  "version": "3.0.0",
+  "description": "ENGSE207 Task Board · v3 N-Tier · api (Express + PostgreSQL)",
   "private": true,
   "main": "server.js",
   "scripts": {

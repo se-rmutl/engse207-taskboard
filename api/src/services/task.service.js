@@ -50,4 +50,35 @@ async function renameTask(id, input) {
   return task;
 }
 
-module.exports = { listTasks, createTask, renameTask };
+const STATUSES = ["todo", "doing", "done"];
+
+async function changeStatus(id, input) {
+  const status = input.status;
+  // กฎ (เพิ่มใน v3): รับเฉพาะสถานะที่ระบบรู้จัก · v1 และ v2 ปล่อยให้ฐานข้อมูลปฏิเสธ จึงตอบ 500
+  if (!STATUSES.includes(status)) {
+    throw new ValidationError("สถานะไม่ถูกต้อง");
+  }
+  const current = await taskRepository.findById(id);
+  if (!current) {
+    throw new NotFoundError("ไม่พบงานนี้");
+  }
+  // กฎ: งานที่ยังไม่มีผู้รับผิดชอบ เริ่มทำ (doing) ไม่ได้
+  if (status === "doing" && current.assignee_id === null) {
+    throw new ValidationError("ต้องมีผู้รับผิดชอบก่อนเริ่มทำงาน");
+  }
+  return taskRepository.updateStatus(id, status);
+}
+
+async function deleteTask(id) {
+  const current = await taskRepository.findById(id);
+  if (!current) {
+    throw new NotFoundError("ไม่พบงานนี้");
+  }
+  // กฎ: งานที่กำลังทำ (doing) ลบไม่ได้
+  if (current.status === "doing") {
+    throw new ValidationError("งานที่กำลังทำลบไม่ได้ ให้เปลี่ยนสถานะก่อน");
+  }
+  await taskRepository.remove(id);
+}
+
+module.exports = { listTasks, createTask, renameTask, changeStatus, deleteTask };

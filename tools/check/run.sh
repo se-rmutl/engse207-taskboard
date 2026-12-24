@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # =====================================================================
-# Task Board · ตรวจพฤติกรรมของ API ด้วย curl (ใช้ตั้งแต่ครั้งที่ 4)
+# Task Board · ตรวจพฤติกรรมของ API ด้วย curl (ใช้ตั้งแต่ครั้งที่ 4 · รุ่นนี้ตรวจ api ของ v3)
 # ---------------------------------------------------------------------
 # ใช้ตอบคำถามเดียว: "ย้ายโค้ดแล้ว ระบบยังทำงานเหมือนเดิมไหม" (regression)
 # รันก่อนย้าย จดจำนวน PASS · ย้ายเสร็จหนึ่ง route รันซ้ำ ต้องได้เท่าเดิม
 #
 # วิธีใช้ (ระบบต้องเปิดอยู่ · รันที่โฟลเดอร์ของรุ่นนี้)
-#   bash tools/check/run.sh                                  ตรวจรุ่นนี้ (พอร์ตจาก .env หรือ .env.example)
-#   BASE=http://localhost:3000 bash tools/check/run.sh       ตรวจระบบที่พอร์ตอื่น เช่น v1
+#   bash tools/check/run.sh                                  ตรวจ api ของรุ่นนี้ที่ http://localhost:3003
+#   BASE=http://localhost:4000 bash tools/check/run.sh       ตรวจเมื่อย้าย api ไป port อื่น
+#   BASE=http://localhost:3002 bash tools/check/run.sh       ตรวจ v2 เพื่อเทียบ
 #   TITLE_MIN=5 TITLE_MAX=80 bash tools/check/run.sh         ตรวจเมื่อเปลี่ยนกฎชื่องาน
 #
 # สร้างงานทดสอบของตัวเอง แล้วลบทิ้งตอนจบ ไม่แตะงานตัวอย่าง
@@ -23,19 +24,8 @@ ROOT="$(cd "$HERE/../.." && pwd)"
 # ---------------------------------------------------------------------
 # ค่าตั้ง
 # ---------------------------------------------------------------------
-read_port() {
-  local f
-  for f in "$ROOT/.env" "$ROOT/.env.example"; do
-    if [ -f "$f" ]; then
-      local p
-      p="$(sed -n 's/^APP_PORT=\([0-9][0-9]*\).*/\1/p' "$f" | tail -1)"
-      if [ -n "$p" ]; then echo "$p"; return; fi
-    fi
-  done
-  echo 3002
-}
-
-BASE="${BASE:-http://localhost:$(read_port)}"
+BASE="${BASE:-http://localhost:3003}"
+WEB_ORIGIN="${WEB_ORIGIN:-http://localhost:5173}"
 TITLE_MIN="${TITLE_MIN:-3}"
 TITLE_MAX="${TITLE_MAX:-120}"
 NO_SUCH_ID=999999
@@ -104,12 +94,12 @@ printf 'ระบบ %s · กฎชื่องาน %s–%s ตัวอั�
 
 call GET /api/health
 if [ "$CODE" = "000" ]; then
-  printf '\nติดต่อ %s ไม่ได้ · เปิดระบบหรือยัง (docker compose ps) · พอร์ตตรงกับ .env ไหม\n' "$BASE"
+  printf '\nติดต่อ %s ไม่ได้ · เปิดระบบหรือยัง (docker compose ps) · port ตรงกับ docker-compose.yml ไหม (api ของ v3 คือ 3003)\n' "$BASE"
   exit 2
 fi
 
 printf '\nระบบและการอ่านข้อมูล\n'
-check "01 GET /api/health → 200 (app และ db พร้อม)" [ "$CODE" = "200" ]
+check "01 GET /api/health → 200 (api และ db พร้อม)" [ "$CODE" = "200" ]
 
 call GET /api/members
 MEMBER_ID="$(first_num id)"
@@ -176,8 +166,15 @@ printf '\nสรุปภาระงาน · GET /api/summary\n'
 call GET /api/summary
 check "19 GET /api/summary → 200 มีจำนวนงานแต่ละสถานะ" [ "$CODE" = "200" -a -n "$(printf '%s' "$BODY" | grep -o '"counts":{"todo":[0-9]*')" ]
 
+printf '\nCORS · หน้าเว็บจาก %s เรียก api ได้ไหม (เบราว์เซอร์ถามก่อนด้วย OPTIONS)\n' "$WEB_ORIGIN"
+ACAO="$(curl -s -m 10 -o /dev/null -D - -X OPTIONS -H "Origin: $WEB_ORIGIN" \
+  -H 'Access-Control-Request-Method: POST' "$BASE/api/tasks" | tr -d '\r' \
+  | sed -n 's/^[Aa]ccess-[Cc]ontrol-[Aa]llow-[Oo]rigin: *//p')"
+CODE="OPTIONS"; BODY="Access-Control-Allow-Origin: ${ACAO:-(ไม่มี header นี้)}"
+check "20 OPTIONS จาก $WEB_ORIGIN → มี Access-Control-Allow-Origin ตรงกัน" [ "$ACAO" = "$WEB_ORIGIN" ]
+
 TOTAL=$((PASS + FAIL))
 printf '\nผล: PASS %d/%d' "$PASS" "$TOTAL"
 if [ "$FAIL" -eq 0 ]; then printf ' · ผ่านทุกกรณี\n'; exit 0; fi
-printf ' · FAIL %d กรณี (ดูบรรทัด FAIL ด้านบน แล้วไล่ใน docker compose logs -f app)\n' "$FAIL"
+printf ' · FAIL %d กรณี (ดูบรรทัด FAIL ด้านบน แล้วไล่ใน docker compose logs -f api)\n' "$FAIL"
 exit 1

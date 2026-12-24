@@ -35,4 +35,24 @@ async function updateTitle(id, title) {
   return result.rows[0] || null;
 }
 
-module.exports = { findAll, insert, updateTitle };
+// งานหนึ่งงาน หรือ null ถ้าไม่มี (ใช้ตรวจกฎก่อนเปลี่ยนสถานะและก่อนลบ)
+async function findById(id) {
+  const result = await db.query("SELECT id, title, status, assignee_id FROM tasks WHERE id = $1", [id]);
+  return result.rows[0] || null;
+}
+
+// เปลี่ยนสถานะ (มาจาก v1 ส่วนที่ 5.4)
+async function updateStatus(id, status) {
+  const sql = `UPDATE tasks SET status = $1, updated_at = now()
+                WHERE id = $2
+                RETURNING id, title, status, assignee_id`;
+  const result = await db.query(sql, [status, id]);
+  return result.rows[0];
+}
+
+// ลบงาน (มาจาก v1 ส่วนที่ 5.5)
+async function remove(id) {
+  await db.query("DELETE FROM tasks WHERE id = $1", [id]);
+}
+
+module.exports = { findAll, findById, insert, updateTitle, updateStatus, remove };
