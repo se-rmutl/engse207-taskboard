@@ -6,7 +6,7 @@
 // v3 หน้าเว็บมาจาก :5173 แต่ api อยู่ที่ :3003 จึงต้องใส่ที่อยู่เต็ม และ api ต้องอนุญาต CORS
 // =====================================================================
 
-export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3003";
+export const API_URL = import.meta.env.VITE_API_URL || "";
 
 export async function request(method, path, data) {
   const res = await fetch(API_URL + path, {
