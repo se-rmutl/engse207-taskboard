@@ -7,7 +7,7 @@
 //   api  (tier 2)  ไฟล์นี้ Express       http://localhost:3003   โฟลเดอร์ api/
 //   db   (tier 3)  PostgreSQL           localhost:5443          โฟลเดอร์ db/
 //
-// ข้างในยังแบ่ง 3 ชั้นเหมือน v2 ทุกบรรทัด (layer ไม่เปลี่ยน ที่เปลี่ยนคือ tier)
+// ข้างในยังแบ่ง 3 ชั้นเหมือน v2 (layer ไม่เปลี่ยน ที่เปลี่ยนคือ tier)
 //   src/routes/        ชั้นรับคำขอ   อ่าน req → เรียก service → ตอบ status code
 //   src/services/      ชั้นกฎของงาน  ตรวจกฎทั้งหมด ไม่รู้จัก HTTP
 //   src/repositories/  ชั้นข้อมูล    คำสั่ง SQL ทั้งหมด
