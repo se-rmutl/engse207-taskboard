@@ -16,7 +16,8 @@ repo นี้เก็บ **starter ของแต่ละครั้งเ�
 | T02 | [`t02`](https://github.com/se-rmutl/engse207-taskboard/tree/t02) | Monolith: Express ตัวเดียวทำทุกอย่าง | app + db | ✅ |
 | T03 | [`t03`](https://github.com/se-rmutl/engse207-taskboard/tree/t03) | Monolith ต่อจาก T02 (รวมผลแก้กฎชื่องาน) | app + db | ✅ |
 | T04 | [`t04`](https://github.com/se-rmutl/engse207-taskboard/tree/t04) | Layered + Modular Monolith: แยกชั้น routes · services · repositories ในโปรแกรมเดียว | app + db | ✅ |
-| T05–T06 | `t05` `t06` | Client–Server / N-Tier (React + API + DB) | web + api + db | เช้าวันเรียน T05 |
+| T05 | [`t05`](https://github.com/se-rmutl/engse207-taskboard/tree/t05) | Client–Server / N-Tier: หน้าเว็บ React · API สามชั้น · ฐานข้อมูล แยกเป็นสาม tier | web + api + db | ✅ |
+| T06 | `t06` | N-Tier ชุดเดียวกับ T05 | web + api + db | เช้าวันเรียน T06 |
 | T07 | `t07` | N-Tier ต่อจาก T06 | web + api + db | เช้าวันเรียน T07 |
 | T08 | `t08` | N-Tier บน Cloud (Railway) | web + api + db | เช้าวันเรียน T08 |
 | T09 | `t09` | ทางเลือกข้อมูล PostgreSQL / MongoDB | + mongo | เช้าวันเรียน T09 |
@@ -72,6 +73,15 @@ docker compose up -d --build     # วิธีรันและแผนที
   ```
 
   กู้คืนเมื่อโค้ดใน `v2-layered/` พัง: ลอง `git restore v2-layered` ก่อน ถ้ายังไม่ได้ ให้รันบรรทัด `curl … | tar …` ซ้ำ แล้วจดในบันทึกแล็บ
+
+- T05: ตัวแทนทีมสร้างโฟลเดอร์ `v3-ntier/` ที่ราก repo ทีม (v1 และ v2 อยู่ตามเดิม) แล้วคนอื่น `git pull`
+
+  ```bash
+  mkdir -p v3-ntier
+  curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05.tar.gz \
+    | tar -xz -C v3-ntier --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
+  git add v3-ntier && git commit -m "t05: เพิ่มโค้ด Task Board v3 n-tier" && git push
+  ```
 
 ## tag
 
