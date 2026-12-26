@@ -1,6 +1,7 @@
 # Task Board · `t05` · ครั้งที่ 5 · v3 N-Tier (Client–Server)
 
-> branch นี้คือ **starter ของครั้งที่ 5** · ทีมรับเข้า repo ทีมเป็นโฟลเดอร์ `v3-ntier/`
+> branch นี้คือ **ผลของผู้สอนในครั้งที่ 5** ใช้รับหน้าเว็บ React ในขั้นที่ 5 ใช้เทียบหลังทำเสร็จ และใช้กู้คืน
+> จุดเริ่มของแล็บคือ [`t05-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t05-start) (โค้ด v2 ที่ทีมแยกเป็นสาม tier ทีละขั้นในโฟลเดอร์ `v3-ntier/`)
 > ดูทุก branch และวิธีใช้ repo นี้ที่หน้าแผนที่: [branch `main`](https://github.com/se-rmutl/engse207-taskboard)
 
 | | |
@@ -29,7 +30,8 @@
 ## ในครั้งนี้
 
 - **ผู้สอนอธิบาย:** แผนภาพ C4 · หน้าเว็บรันในเบราว์เซอร์แล้วเรียก API เอง · origin และ CORS
-- **นักศึกษาทำ:** เติมตารางจับคู่ service กับโฟลเดอร์ พอร์ต และโปรโตคอล · วาด C4 Context และ Container · ย้าย api ไปพอร์ต 4000 · หยุด api ขณะเปิดหน้าเว็บ · เปิดหน้าเว็บจาก 127.0.0.1 แล้วดู CORS
+- **นักศึกษาทำ:** แยก v2 เป็น v3 ทีละขั้น · ทดลองหยุด api และย้ายพอร์ต · วาด C4 Container · เลือกจำนวน tier ให้เข้ากับโจทย์
+- เอกสารทีละขั้น: https://se-rmutl.github.io/engse207/notes/t05-steps.html
 - ใบงาน: https://se-rmutl.github.io/engse207/handouts/t05-worksheet.html
 
 ## ทดลองบนเครื่อง (ไม่ต้องส่ง)
@@ -46,13 +48,11 @@ bash tools/check/run.sh          # ต้องได้ PASS 20/20
 
 ## รับโค้ดเข้า repo ทีม
 
-ตัวแทนทีมทำคนเดียว ที่โฟลเดอร์ราก repo ทีม แล้วคนอื่น `git pull`
+ใช้เมื่อ **กู้คืน** เท่านั้น คือทำทีละขั้นแล้วไปต่อไม่ได้ และเวลาใกล้หมด ตัวแทนทีมทำคนเดียว ที่โฟลเดอร์ราก repo ทีม แล้วจดในบันทึกแล็บว่ากู้คืนตั้งแต่ขั้นใด
 
 ```bash
-mkdir -p v3-ntier
+(cd v3-ntier && docker compose down)
+rm -rf v3-ntier && mkdir v3-ntier
 curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05.tar.gz \
   | tar -xz -C v3-ntier --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
-git add v3-ntier
-git commit -m "t05: เพิ่มโค้ด Task Board v3 n-tier"
-git push
 ```
