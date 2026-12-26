@@ -1,104 +1,99 @@
-# Task Board · วิธีรันและแผนที่โค้ด (รุ่น v1 Monolith)
+# Task Board · วิธีรัน และแผนที่ของการย้าย v1 เป็น v2
 
-ไฟล์นี้มากับโค้ด Task Board ที่คัดลอกเข้า repo ทีม ใช้ตั้งแต่ครั้งที่ 2 ของ ENGSE207
+ไฟล์นี้มากับโค้ดเริ่มต้นของครั้งที่ 4 · ใน repo ทีมอยู่ที่ `v2-layered/RUN.md`
+อธิบายละเอียดทุกขั้นที่ https://se-rmutl.github.io/engse207/notes/t04-steps.html
 
-## 1. ในโฟลเดอร์มีอะไร
+## 1. รันครั้งแรก
 
-```
-docker-compose.yml   สั่งรัน 2 container: app และ db
-.env.example         ค่าตั้งต้น คัดลอกเป็น .env ถ้าต้องการแก้ (ไฟล์ .env ไม่ขึ้น Git)
-app/
-  server.js          แอปทั้งหมดอยู่ในไฟล์นี้: เสิร์ฟหน้าเว็บ + API + กฎของงาน + SQL
-  public/
-    index.html       หน้าเว็บ
-    app.js           โค้ดฝั่งเบราว์เซอร์: event → fetch → render
-    style.css
-  Dockerfile         วิธีสร้าง image ของ app
-  package.json       dependency: express, pg, nodemon
-db/
-  init/01-schema.sql ตาราง members, projects, tasks
-  init/02-seed.sql   ข้อมูลสมมติ 4 คน 7 งาน
-```
-
-## 2. รันครั้งแรก
-
-ต้องเปิด Docker Desktop ก่อน (Windows ใช้เทอร์มินัล Ubuntu/WSL 2 · macOS ใช้ Terminal) แล้วอยู่ที่โฟลเดอร์ repo ทีม
+เปิด Docker Desktop ก่อน แล้วอยู่ที่โฟลเดอร์นี้ (ใน repo ทีมคือ `v2-layered/`)
 
 ```bash
-docker compose up -d --build     # ครั้งแรกจะดาวน์โหลดและสร้าง image ใช้เวลา 2–5 นาที
-docker compose ps                # ต้องเห็น app และ db สถานะ running (db มี healthy)
+docker compose up -d --build     # ครั้งแรก 1–3 นาที
+docker compose ps                # app: Up · db: Up (healthy)
+bash tools/check/run.sh          # ต้องได้ PASS 19/19
 ```
 
-เปิดเบราว์เซอร์ที่ http://localhost:3000 ต้องเห็นบอร์ด 3 คอลัมน์และงานตัวอย่าง 7 งาน
+เปิด http://localhost:3002 ต้องเห็นบอร์ดเหมือน v1 ป้ายมุมขวาบนเขียนว่า `v1 → v2`
 
-ตรวจสุขภาพระบบ: http://localhost:3000/api/health ต้องได้ `{"app":"ok","db":"ok",...}`
+## 2. โครงไฟล์ตอนเริ่ม และเมื่อครบเจ็ดขั้น
 
-## 3. คำสั่งที่ใช้บ่อย
+```
+ตอนเริ่ม                          ครบเจ็ดขั้น
+app/                              app/
+  server.js   ทำทุกอย่าง            server.js                 ประกอบระบบอย่างเดียว
+  public/     หน้าเว็บ              public/                   หน้าเว็บ (ไม่เปลี่ยน)
+                                   src/
+                                     db.js                   การเชื่อมฐานข้อมูล
+                                     errors.js               ValidationError · NotFoundError
+                                     routes/                 รับคำขอ     members.routes.js  tasks.routes.js
+                                     services/               กฎของงาน    member.service.js  task.service.js
+                                     repositories/           คำสั่ง SQL   member.repository.js  task.repository.js
+                                     legacy.routes.js        route ที่ยังไม่แยกชั้น พักไว้ก่อน
+```
+
+`docker-compose.yml` `db/` และ `app/public/` ไม่ต้องแก้ตลอดการย้าย
+
+## 3. เจ็ดขั้น
+
+| ขั้น | ทำอะไร | ไฟล์ที่เพิ่ม |
+|---|---|---|
+| 1 | เพิ่มโฟลเดอร์ `routes` `services` `repositories` ใน `app/src/` | – |
+| 2 | ย้ายการเชื่อมฐานข้อมูล (ส่วนที่ 1 ของ `server.js`) | `src/db.js` |
+| 3 | ตัด `GET /api/members` | `member.repository.js` `member.service.js` `members.routes.js` |
+| 4 | ตัด `POST /api/tasks` | `task.repository.js` `task.service.js` `tasks.routes.js` `errors.js` |
+| 5 | ตัด `PATCH /api/tasks/:id` | – (เพิ่มฟังก์ชันในไฟล์เดิม) |
+| 6 | ตัด `GET /api/tasks` | – (เพิ่มฟังก์ชันในไฟล์เดิม) |
+| 7 | พัก route ที่เหลือ | `legacy.routes.js` |
+
+ทุกขั้นที่ตัด route ทำลำดับเดียวกัน: SQL ไป repository → กฎไป service → รับคำขอไป routes → ผูกใน `server.js` → ลบของเก่า
+
+## 4. กติกาของชั้น
+
+| ชั้น | รู้จัก | ห้าม |
+|---|---|---|
+| routes | `req` `res` status code · เรียก service | มีกฎของงาน · มี SQL · เรียก repository ตรง |
+| services | กฎของงาน · เรียก repository ของตัวเอง | รู้จัก `req` `res` · ตอบ status code · มี SQL |
+| repositories | SQL · `db` | มีกฎของงาน · เรียก service |
+
+## 5. จังหวะของทุกขั้น
+
+```bash
+bash tools/check/run.sh          # ต้องเท่าค่าฐาน (19/19)
+git add app
+git commit -m "t04: ขั้น 3 ตัดดูสมาชิก"
+```
+
+ได้ FAIL ให้แก้ก่อน ยังไม่ไปขั้นถัดไป · ชุดตรวจเมื่อเปลี่ยนกฎชื่องาน: `TITLE_MIN=5 TITLE_MAX=80 bash tools/check/run.sh`
+
+## 6. คำสั่งที่ใช้บ่อย
 
 | คำสั่ง | ใช้เมื่อ |
 |---|---|
-| `docker compose up -d` | เปิดระบบ (ทำงานเบื้องหลัง) |
-| `docker compose ps` | ดูว่า container ไหนทำงาน และเปิดพอร์ตอะไร |
-| `docker compose logs -f app` | ดู log ของแอปแบบสด กด Ctrl+C เพื่อออก (แอปยังทำงานต่อ) |
-| `docker compose down` | ปิดระบบ ข้อมูลยังอยู่ใน volume |
-| `docker compose down -v` | ปิดระบบและ **ล้างข้อมูลทั้งหมด** กลับเป็นข้อมูลตั้งต้นเมื่อ up ครั้งถัดไป |
-| `docker compose restart app` | เริ่มแอปใหม่ (ปกติไม่ต้อง เพราะแก้ `server.js` แล้วแอปรีสตาร์ตเอง) |
-| `docker compose up -d --build` | สร้าง image ใหม่ เมื่อแก้ `package.json` หรือ `Dockerfile` |
-| `docker compose exec db psql -U taskboard -d taskboard` | เข้าไปดูข้อมูลในฐานข้อมูล พิมพ์ `\q` เพื่อออก |
+| `docker compose logs -f app` | ดู log ของแอปแบบสด (Ctrl+C เพื่อออก) |
+| `docker compose down` | ปิดระบบ ข้อมูลยังอยู่ |
+| `docker compose down -v` | ปิดและล้างข้อมูลทั้งหมด กลับเป็นข้อมูลตั้งต้น |
+| `docker compose restart app` | แก้ไฟล์แล้วแอปไม่รีสตาร์ตเอง |
 
-ตัวอย่างคำสั่ง SQL ใน psql:
-
-```sql
-SELECT id, title, status, assignee_id FROM tasks ORDER BY id;
-SELECT * FROM members;
-```
-
-## 4. แผนที่โค้ด: คำขอ "สร้างงาน" วิ่งผ่านตรงไหน
-
-```
-เบราว์เซอร์                                   เซิร์ฟเวอร์ (process เดียว)                PostgreSQL
-public/app.js                                server.js
- ส่วน D  submit ฟอร์ม (event)
- ส่วน B  api.createTask() → fetch  ── POST /api/tasks ──►  ส่วน 5.2  ตรวจกฎ title
-                                                                     INSERT INTO tasks ───► ตาราง tasks
- ส่วน C  reload() → renderBoard()  ◄── 201 + JSON ───────           res.status(201).json()
-         หรือแสดง error ใต้ฟอร์ม  ◄── 400 {"error": ...}
-```
-
-ใน `server.js` แต่ละส่วนมีหัวข้อกำกับ เช่น `ส่วนที่ 5 · API งาน (tasks)` ใช้ค้นหาได้เร็ว
-
-## 5. API ทั้งหมดของ v1
-
-| Method | URL | ทำอะไร | ผลที่ตอบ |
-|---|---|---|---|
-| GET | `/api/health` | ตรวจว่าแอปและฐานข้อมูลพร้อม | 200 หรือ 503 |
-| GET | `/api/members` | รายชื่อสมาชิก | 200 |
-| GET | `/api/tasks` | งานทั้งหมดพร้อมชื่อผู้รับผิดชอบ | 200 |
-| POST | `/api/tasks` | สร้างงาน `{ "title": "...", "assigneeId": 2 }` | 201 · 400 |
-| PATCH | `/api/tasks/:id` | แก้ชื่องาน `{ "title": "..." }` | 200 · 400 · 404 |
-| PATCH | `/api/tasks/:id/status` | เปลี่ยนสถานะ `{ "status": "doing" }` | 200 · 400 · 404 · 500 |
-| DELETE | `/api/tasks/:id` | ลบงาน (ห้ามลบงานที่กำลังทำ) | 204 · 400 · 404 |
-| GET | `/api/summary` | จำนวนงานแต่ละสถานะและงานค้างรายคน | 200 |
-
-## 6. ติดปัญหา
+## 7. ติดปัญหา
 
 | อาการ | สาเหตุที่พบบ่อย | วิธีแก้ |
 |---|---|---|
-| `Cannot connect to the Docker daemon` | ยังไม่เปิด Docker Desktop | เปิดแล้วรอจนขึ้น Engine running |
-| `port is already allocated` (3000 หรือ 5433) | มีโปรแกรมอื่นใช้พอร์ตนั้น | `cp .env.example .env` แล้วแก้ `APP_PORT=3001` หรือ `DB_HOST_PORT=5434` แล้ว up ใหม่ |
-| เปิดเว็บได้แต่ไม่มีงาน และมีข้อความโหลดไม่ได้ | db ยังไม่พร้อม หรือหยุดอยู่ | `docker compose ps` แล้วดู `docker compose logs db` |
-| แก้ `server.js` แล้วไม่เห็นผล | แอปรีสตาร์ตไม่ทัน หรือโค้ดมี error | ดู `docker compose logs -f app` ถ้ามี SyntaxError ให้แก้แล้วบันทึกใหม่ |
-| อยากเริ่มข้อมูลใหม่ทั้งหมด | ทดลองจนข้อมูลเลอะ | `docker compose down -v` แล้ว `docker compose up -d` |
+| `Cannot find module './src/...'` ใน log | ชื่อไฟล์หรือ path ใน `require` ไม่ตรง | path นับจากไฟล์ที่เขียน · จาก `server.js` คือ `./src/...` · จากไฟล์ใน `routes/` คือ `../services/...` |
+| `xxx is not a function` | ลืมใส่ฟังก์ชันใน `module.exports` | เพิ่มชื่อฟังก์ชันใน `module.exports = { ... }` ท้ายไฟล์ |
+| `db is not defined` | ไฟล์ใหม่ยังไม่ได้ require `db` | บรรทัดบนของ repository ต้องมี `const db = require("../db");` |
+| `Identifier 'db' has already been declared` | ลืมลบ `const db = new Pool(...)` ใน `server.js` | ลบของเดิมหลังเพิ่มบรรทัด `require("./src/db")` |
+| ได้ 404 แบบหน้า HTML แทน JSON | ยังไม่ได้ผูก route หรือ URL ซ้ำ `/api` | ใน `routes/` ใช้ `"/tasks"` เพราะ `server.js` ผูกไว้ที่ `/api` แล้ว |
+| ได้ 500 ทั้งที่ควรเป็น 400 หรือ 404 | route ยังไม่ได้แปลง error | เช็ก `instanceof ValidationError` และ `NotFoundError` ใน `catch` |
+| `port is already allocated` (3002 หรือ 5442) | มีระบบอื่นใช้พอร์ตนั้น | `docker compose down` อีกฝั่ง หรือ `cp .env.example .env` แล้วแก้ `APP_PORT` `DB_HOST_PORT` |
 
-## 7. กู้คืนเมื่อโค้ดพังจนกลับไม่ถูก
+## 8. กู้คืน
 
-ลอง `git restore app/server.js` ก่อน ถ้ายังไม่ได้ ดึงรุ่นตั้งต้นของครั้งนั้นจาก repo กลางมาทับเฉพาะ `app/` และ `db/` (เปลี่ยนชื่อ tag ตามครั้ง เช่น `v1-monolith` สำหรับ T02 หรือ `v1-monolith-t03` สำหรับ T03) แล้วจดในบันทึกแล็บว่ากู้คืน
+- ขั้นล่าสุดพัง แต่ขั้นก่อนหน้า commit แล้ว: `git restore app` และลบไฟล์ใหม่ที่ยังไม่ commit
+- ไปต่อไม่ได้และเวลาใกล้หมด: ที่โฟลเดอร์ราก repo ทีม รับโค้ดที่ผู้สอนแยกชั้นแล้ว แล้วจดในบันทึกแล็บว่ากู้คืน
 
 ```bash
-mkdir -p /tmp/tb && curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith-t03.tar.gz \
-  | tar -xz -C /tmp/tb --strip-components=1
-cp -R /tmp/tb/app /tmp/tb/db . && rm -rf /tmp/tb
-docker compose up -d --build
+curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v2-layered.tar.gz \
+  | tar -xz -C v2-layered --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
 ```
 
 ห้าม commit ไฟล์ `.env` และโฟลเดอร์ `node_modules` (`.gitignore` ของ repo ทีมกันไว้แล้ว)

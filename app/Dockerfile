@@ -1,4 +1,4 @@
-# Task Board · v1 Monolith
+# Task Board
 # image นี้มี Node.js และ dependency ของแอป ส่วนโค้ดจริงถูก mount จากเครื่องเราเข้าไป (ดู docker-compose.yml)
 FROM node:24-alpine
 WORKDIR /app
