@@ -1,4 +1,4 @@
-# Task Board · `t05` · ครั้งที่ 5 · v3 N-Tier (Client–Server)
+# Task Board · `t05` · ครั้งที่ 5 · v3 N-Tier
 
 > branch นี้คือ **ผลของผู้สอนในครั้งที่ 5** ใช้รับหน้าเว็บ React ในขั้นที่ 5 ใช้เทียบหลังทำเสร็จ และใช้กู้คืน
 > จุดเริ่มของแล็บคือ [`t05-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t05-start) (โค้ด v2 ที่ทีมแยกเป็นสาม tier ทีละขั้นในโฟลเดอร์ `v3-ntier/`)
@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | ครั้งเรียน | T05 กรอบแนวคิดและเอกสารสถาปัตยกรรมด้วย C4 |
-| สถาปัตยกรรม | **Client–Server / N-Tier** สาม tier: หน้าเว็บ · API · ฐานข้อมูล · ใน API ยังแบ่งสาม layer เหมือน v2 |
+| สถาปัตยกรรม | **N-Tier** สาม tier: หน้าเว็บ · API · ฐานข้อมูล · ใน API ยังแบ่งสาม layer เหมือน v2 |
 | container | `web` (React + Vite) · `api` (Node.js + Express) · `db` (PostgreSQL 16) |
 | port | หน้าเว็บ http://localhost:5173 · API http://localhost:3003 · ฐานข้อมูล 5443 (ไม่ชนกับ v1 และ v2) |
 | ใน repo ทีม | โฟลเดอร์ `v3-ntier/` · v1 อยู่ที่ราก และ v2 อยู่ใน `v2-layered/` ตามเดิม |

@@ -1,4 +1,4 @@
-# Task Board · v3 N-Tier (Client–Server สามชั้นที่แยกเป็นคนละ container)
+# Task Board · v3 N-Tier (web · api · db รันแยกกันคนละ container)
 #   web  tier 1  React + Vite   ส่งหน้าเว็บให้เบราว์เซอร์          http://localhost:5173
 #   api  tier 2  Node + Express กฎของงาน + SQL (แบ่ง 3 layer ภายใน) http://localhost:3003
 #   db   tier 3  PostgreSQL     เก็บข้อมูล                          localhost:5443
