@@ -8,19 +8,23 @@
 ```
 ตอนเริ่ม (v2 · 2 tier)             ครบสี่ขั้น (v3 · 3 tier)
 docker-compose.yml  app · db       docker-compose.yml  web · api · db
-app/                               web/       หน้าเว็บ (ไฟล์เดิมจาก app/public)
+app/                               web/       Vite + หน้าเว็บ (ไฟล์เดิมจาก app/public)
   server.js                        api/       โค้ดเดิมจาก app
   public/   หน้าเว็บ                  server.js
   src/      สามชั้น                   src/      สามชั้น ไม่ต้องแก้
 db/                                db/        ไม่ต้องแก้
+web/        มีแต่ Vite ยังไม่ใช้
 ```
+
+`web/` ที่ได้มาตอนเริ่มมีสี่ไฟล์ที่ Vite ต้องใช้ คือ `Dockerfile` `package.json` `package-lock.json` `vite.config.js` (และ `.dockerignore`) ยังไม่มีหน้าเว็บ
+Vite ทำหน้าที่ web server ตั้งแต่ขั้นที่ 2 · `package.json` ติดตั้ง React ไว้ล่วงหน้าสำหรับขั้นที่ 5
 
 ## 2. ห้าขั้น
 
 | ขั้น | ทำอะไร | แก้ไฟล์ใด | หน้าเว็บ | ชุดตรวจ |
 |---|---|---|---|---|
 | 1 | เปลี่ยน `app` เป็น `api` | ชื่อโฟลเดอร์ · `docker-compose.yml` | ใช้ได้ที่ 3003 | 19/20 |
-| 2 | แยกหน้าเว็บเป็น `web` | ย้าย `public` · `docker-compose.yml` · `api/server.js` | ขึ้น แต่ไม่มีข้อมูล | 19/20 |
+| 2 | แยกหน้าเว็บเป็น `web` | ย้ายไฟล์ใน `public` · `docker-compose.yml` · `api/server.js` | ขึ้น แต่ไม่มีข้อมูล | 19/20 |
 | 3 | ชี้หน้าเว็บไปที่ api | `web/app.js` | ยังไม่มีข้อมูล ข้อความเปลี่ยน | 19/20 |
 | 4 | ให้ api อนุญาตหน้าเว็บ | `api/server.js` · `docker-compose.yml` | กลับมาใช้ได้ที่ 5173 | 20/20 |
 | 5 | เปลี่ยนหน้าเว็บเป็น React | โฟลเดอร์ `web` · `docker-compose.yml` | ใช้ได้ | 20/20 |
@@ -31,7 +35,7 @@ db/                                db/        ไม่ต้องแก้
 
 | ชิ้น | เครื่องเรา | ใน container |
 |---|---|---|
-| web | 5173 | 80 (ขั้น 2–4) · 5173 (ขั้น 5) |
+| web | 5173 | 5173 |
 | api | 3003 | 3000 |
 | db | 5443 | 5432 |
 
@@ -50,10 +54,11 @@ bash tools/check/run.sh
 
 | อาการ | สาเหตุที่พบบ่อย | วิธีแก้ |
 |---|---|---|
-| หน้าเว็บขึ้น `HTTP 404` | หน้าเว็บยังขอข้อมูลจาก `web` | ปกติในขั้นที่ 2 · ถ้าทำขั้นที่ 3 แล้วยังเป็น ให้ reload แบบล้างแคช (Cmd หรือ Ctrl + Shift + R) |
+| ในหน้าเว็บมีข้อความ `HTTP 404` | หน้าเว็บยังขอข้อมูลจาก `web` | ปกติในขั้นที่ 2 · ถ้าทำขั้นที่ 3 แล้วยังเป็น ดูว่าบันทึก `web/app.js` แล้ว และบรรทัด `fetch` เป็น `fetch(API_URL + url, {` |
 | `Failed to fetch` และ Console มีคำว่า `CORS policy` | api ไม่ได้อนุญาต origin ของหน้านี้ | ปกติในขั้นที่ 3 · ถ้าทำขั้นที่ 4 แล้วยังเป็น ดูว่าเปิดด้วย `localhost:5173` ไม่ใช่ `127.0.0.1` |
 | `Failed to fetch` และ Console มีคำว่า `ERR_CONNECTION_REFUSED` | api ไม่ได้รัน หรือพอร์ตใน `web/app.js` ผิด | `docker compose ps -a` แล้วดู `docker compose logs api` |
-| หน้า 5173 ขึ้น `403 Forbidden` | โฟลเดอร์ `web` ไม่มี `index.html` | ดูว่าย้าย `public` ถูกที่ ไฟล์ต้องอยู่ที่ `web/index.html` ไม่ใช่ `web/public/index.html` |
+| ทั้งหน้า 5173 เปิดไม่ได้ ขึ้น 404 | โฟลเดอร์ `web` ไม่มี `index.html` | ไฟล์ต้องอยู่ที่ `web/index.html` ไม่ใช่ `web/public/index.html` |
+| `mv` ขึ้น `web/: No such file or directory` | ยังไม่ได้รับโฟลเดอร์ `web` | สั่งคำสั่งรับเครื่องมือในใบงานส่วน A อีกครั้ง |
 | `Cannot find module` ใน log ของ api | ย้ายโฟลเดอร์แล้วยังไม่ได้ build ใหม่ | `docker compose up -d --build` |
 | `port is already allocated` | มีระบบอื่นใช้พอร์ตนั้น | `docker ps` ดูว่าใครใช้ แล้ว `docker compose down` ในโฟลเดอร์นั้น |
 
