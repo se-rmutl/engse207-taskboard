@@ -80,6 +80,13 @@ JavaScript ของหน้าเว็บรันใน **เบราว์
 
 ## 7. กู้คืนเมื่อโค้ดพังจนกลับไม่ถูก
 
-ลอง `git restore v3-ntier` ที่ราก repo ทีมก่อน ถ้ายังไม่ได้ สั่งคำสั่ง `curl … | tar …` ในใบงาน T05 ขั้น A.2 ซ้ำ (เขียนทับไฟล์ของ starter) แล้วจดในบันทึกแล็บว่ากู้คืน
+ลอง `git restore v3-ntier` ที่ราก repo ทีมก่อน ถ้ายังไม่ได้ สั่งคำสั่งด้านล่างที่ราก repo ทีม แล้วจดในบันทึกแล็บว่ากู้คืน
+
+```bash
+(cd v3-ntier && docker compose down)
+rm -rf v3-ntier && mkdir v3-ntier
+curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05.tar.gz \
+  | tar -xz -C v3-ntier --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
+```
 
 ห้าม commit ไฟล์ `.env` และโฟลเดอร์ `node_modules`
