@@ -18,7 +18,7 @@ repo นี้เก็บ **starter ของแต่ละครั้งเ�
 | T04 จุดเริ่ม | [`t04-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t04-start) | โค้ด v1 พร้อมชุดตรวจ ทีมตัดเป็นสามชั้นทีละขั้นในแล็บ | app + db | ✅ |
 | T04 ผลของผู้สอน | [`t04`](https://github.com/se-rmutl/engse207-taskboard/tree/t04) | Layered + Modular Monolith: แยกชั้น routes · services · repositories ในโปรแกรมเดียว | app + db | ✅ |
 | T05 จุดเริ่ม | [`t05-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t05-start) | โค้ด v2 พร้อมชุดตรวจของ v3 ทีมแยกเป็นสาม tier ทีละขั้นในแล็บ | app + db | ✅ |
-| T05 ผลของผู้สอน | [`t05`](https://github.com/se-rmutl/engse207-taskboard/tree/t05) | Client–Server / N-Tier: หน้าเว็บ React · API สามชั้น · ฐานข้อมูล แยกเป็นสาม tier | web + api + db | ✅ |
+| T05 ผลของผู้สอน | [`t05`](https://github.com/se-rmutl/engse207-taskboard/tree/t05) | N-Tier: หน้าเว็บ React · API สามชั้น · ฐานข้อมูล แยกเป็นสาม tier | web + api + db | ✅ |
 | T06 | `t06` | N-Tier ชุดเดียวกับ T05 | web + api + db | เช้าวันเรียน T06 |
 | T07 | `t07` | N-Tier ต่อจาก T06 | web + api + db | เช้าวันเรียน T07 |
 | T08 | `t08` | N-Tier บน Cloud (Railway) | web + api + db | เช้าวันเรียน T08 |
