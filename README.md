@@ -85,7 +85,8 @@ docker compose up -d --build     # วิธีรันและแผนที
   cp -R v2-layered v3-ntier && rm -f v3-ntier/.env
   curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05-start.tar.gz \
     | tar -xz -C v3-ntier --strip-components=1 \
-      engse207-taskboard-t05-start/tools engse207-taskboard-t05-start/RUN.md engse207-taskboard-t05-start/.env.example
+      engse207-taskboard-t05-start/tools engse207-taskboard-t05-start/web \
+      engse207-taskboard-t05-start/RUN.md engse207-taskboard-t05-start/.env.example
   git add v3-ntier && git commit -m "t05: เริ่มจากโค้ด v2" && git push
   ```
 
@@ -116,6 +117,6 @@ branch เดินหน้าต่อได้ (เช่น ปรับ REA
 ## สำหรับผู้สอน
 
 - ทดสอบ branch ใหม่ทุกครั้ง: clean clone → `docker compose up -d --build` → seed → กรณีปกติ/ผิดพลาด → restart แล้วข้อมูลยังอยู่
-- ก่อนคาบที่ใช้ iMac ห้องแล็บ ดึง image ไว้ล่วงหน้า: `docker pull node:24-alpine` `docker pull postgres:16-alpine` และ `docker pull nginx:alpine` (ใช้ใน T05)
+- ก่อนคาบที่ใช้ iMac ห้องแล็บ ดึง image ไว้ล่วงหน้า: `docker pull node:24-alpine` และ `docker pull postgres:16-alpine`
 - push branch ของครั้งถัดไปเช้าวันเรียน · แก้บั๊กหลังแจกที่ branch ที่พบ แล้ว merge ต่อไปยัง branch ถัดไป
 - ห้าม commit ค่าลับจริง ค่าใน `.env.example` เป็นค่าสำหรับเครื่องพัฒนาเท่านั้น
