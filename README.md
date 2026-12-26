@@ -1,6 +1,6 @@
 # Task Board · `t04` · ครั้งที่ 4 · v2 Layered (Modular Monolith)
 
-> branch นี้คือ **starter ของครั้งที่ 4** รวมผลที่ผู้สอนสาธิตแล้ว (ย้าย "แก้ชื่องาน") · tag `v2-layered` ชี้ commit เดียวกับ branch นี้ และไม่ย้ายหลังแจก
+> branch นี้คือ **ผลที่ผู้สอนแยกชั้นแล้ว** ใช้เทียบหลังทำเสร็จหรือกู้คืน · จุดเริ่มของแล็บอยู่ที่ [`t04-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t04-start) · tag `v2-layered` คือโค้ดชุดเดียวกับ branch นี้ และไม่ย้ายหลังแจก
 > ดูทุก branch และวิธีใช้ repo นี้ที่หน้าแผนที่: [branch `main`](https://github.com/se-rmutl/engse207-taskboard)
 
 | | |
@@ -11,7 +11,7 @@
 | port | หน้าเว็บและ API http://localhost:3002 · ฐานข้อมูล 5442 (ไม่ชนกับ v1 ที่ 3000/5433 เปิดพร้อมกันได้) |
 | ใน repo ทีม | โฟลเดอร์ `v2-layered/` · โค้ด v1 อยู่ที่รากของ repo ทีมตามเดิม |
 | ต่อจาก | [`t03`](https://github.com/se-rmutl/engse207-taskboard/tree/t03) |
-| ครั้งถัดไป | `t05` Client–Server / N-Tier (เปิดเช้าวันเรียน T05) |
+| ครั้งถัดไป | [`t05`](https://github.com/se-rmutl/engse207-taskboard/tree/t05) Client–Server / N-Tier |
 
 ## เปลี่ยนจาก t03
 
@@ -31,12 +31,13 @@
 | `app/public/index.html` | ป้ายรุ่นเป็น v2 Layered (หน้าเว็บอื่นเหมือนเดิม) |
 | `.taskboard` | บอกชื่อโฟลเดอร์ของรุ่นนี้ใน repo ทีม (`v2-layered/`) |
 
-flow ที่ย้ายแล้ว: ดูงาน · สร้างงาน · แก้ชื่องาน (ผลสาธิต) · รายชื่อสมาชิก · ดูทีละชั้นที่ https://github.com/se-rmutl/engse207-taskboard/compare/t03...t04
+flow ที่ย้ายแล้ว: ดูงาน · สร้างงาน · แก้ชื่องาน · รายชื่อสมาชิก · ดูทีละชั้นที่ https://github.com/se-rmutl/engse207-taskboard/compare/t03...t04
 
 ## ในครั้งนี้
 
-- **ผู้สอนสาธิต:** เดิน flow "สร้างงาน" ทีละชั้น route → service → repository · ย้าย "แก้ชื่องาน" ออกจาก `legacy.routes.js` สด (ผลอยู่ใน commit `demo:` ของ branch นี้แล้ว)
-- **นักศึกษาทำ:** ย้าย "เปลี่ยนสถานะ" และ "ลบงาน" เข้า service/repository · `tools/check/run.sh` ต้องผ่านเท่าเดิมทั้งก่อนและหลังย้าย · หัวหน้าทีมขอเปลี่ยนกฎชื่องานเป็น 5–80 นับว่าแก้กี่จุด เทียบกับ T02 (QS-1) · (เสริม) ย้าย "สรุป" แล้ววัดรายงานหนักซ้ำ
+- ทีมเริ่มจาก [`t04-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t04-start) แล้วตัดเป็นสามชั้นทีละขั้นด้วยตัวเอง ทำเสร็จแล้วจึงเปิด branch นี้เทียบ
+- ทีมที่รับโค้ดของ branch นี้ไปแล้ว ใช้โฟลเดอร์ `v2-layered/` เดิมต่อได้
+- เอกสารทีละขั้น: https://se-rmutl.github.io/engse207/notes/t04-steps.html
 - ใบงาน: https://se-rmutl.github.io/engse207/handouts/t04-worksheet.html
 - เอกสาร: https://se-rmutl.github.io/engse207/notes/t04.html
 
@@ -52,18 +53,16 @@ bash tools/check/run.sh          # ต้องได้ PASS 19/19
 
 ทำพังได้ตามสบาย คืนสภาพด้วย `git restore .` · ปิดด้วย `docker compose down` · แผนที่โค้ดและวิธีย้ายอยู่ใน [RUN.md](RUN.md)
 
-## รับโค้ดเข้า repo ทีม และกู้คืน
+## กู้คืน
 
-ตัวแทนทีมทำคนเดียว ที่โฟลเดอร์ราก repo ทีม (โค้ด v1 อยู่ที่รากตามเดิม ไม่ต้องย้าย) แล้วคนอื่น `git pull` · คำสั่งเต็มและวิธีตรวจผลอยู่ในใบงาน T04
+ใช้เมื่อตัดเองแล้วไปต่อไม่ได้ ลอง `git restore v2-layered` ก่อน ถ้ายังไม่ได้ สั่งที่โฟลเดอร์ราก repo ทีม แล้วจดในบันทึกแล็บว่ากู้คืนจาก `v2-layered`
 
 ```bash
-mkdir -p v2-layered
 curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v2-layered.tar.gz \
   | tar -xz -C v2-layered --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
-git add v2-layered && git commit -m "t04: เพิ่มโค้ด Task Board v2 layered" && git push
 ```
 
-กู้คืนเมื่อโค้ดพังจนกลับไม่ถูก: ลอง `git restore v2-layered` ก่อน ถ้ายังไม่ได้ ให้รันบรรทัด `curl … | tar …` ข้างบนซ้ำ ไฟล์ของ starter จะถูกเขียนทับ (ไฟล์ที่ทีมสร้างเพิ่มยังอยู่) แล้วจดในบันทึกแล็บว่ากู้คืนจาก `v2-layered`
+ไฟล์ชื่อเดียวกันใน `v2-layered/` จะถูกเขียนทับ ไฟล์ที่ทีมสร้างเพิ่มยังอยู่
 
 ---
 
