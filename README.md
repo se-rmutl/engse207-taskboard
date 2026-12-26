@@ -3,7 +3,7 @@
 ระบบจัดการงานของทีมผู้ให้บริการซอฟต์แวร์ขนาดเล็ก ใช้ระบบเดียวตลอดภาคเรียน 2/2569 ของรายวิชา ENGSE207 สถาปัตยกรรมซอฟต์แวร์
 ระบบจะ **โตจากเล็กไปใหญ่** ทีละสถาปัตยกรรม เพื่อให้เห็นว่าแต่ละแบบแก้ปัญหาอะไร และสร้างปัญหาใหม่อะไร
 
-repo นี้เก็บ **starter ของแต่ละครั้งเรียน** และสิ่งที่ผู้สอนสาธิตในห้อง **หนึ่ง branch ต่อหนึ่งครั้ง** (ครั้งที่ 4 มีสอง คือจุดเริ่มกับผลของผู้สอน)
+repo นี้เก็บ **starter ของแต่ละครั้งเรียน** และสิ่งที่ผู้สอนสาธิตในห้อง **หนึ่ง branch ต่อหนึ่งครั้ง** (ครั้งที่ 4 และ 5 มีสอง คือจุดเริ่มกับผลของผู้สอน)
 หน้านี้ (`main`) เป็นแผนที่ ไม่มีโค้ดระบบ · เลือก branch ของครั้งที่ต้องการจากเมนู branch ด้านบน หรือจากตารางด้านล่าง
 เมื่อเปลี่ยน branch แล้ว README ของ branch นั้นบอกว่าครั้งนั้นเปลี่ยนอะไรจากครั้งก่อน ทำอะไรในห้อง และวิธีลองบนเครื่อง
 
@@ -17,7 +17,8 @@ repo นี้เก็บ **starter ของแต่ละครั้งเ�
 | T03 | [`t03`](https://github.com/se-rmutl/engse207-taskboard/tree/t03) | Monolith ต่อจาก T02 (รวมผลแก้กฎชื่องาน) | app + db | ✅ |
 | T04 จุดเริ่ม | [`t04-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t04-start) | โค้ด v1 พร้อมชุดตรวจ ทีมตัดเป็นสามชั้นทีละขั้นในแล็บ | app + db | ✅ |
 | T04 ผลของผู้สอน | [`t04`](https://github.com/se-rmutl/engse207-taskboard/tree/t04) | Layered + Modular Monolith: แยกชั้น routes · services · repositories ในโปรแกรมเดียว | app + db | ✅ |
-| T05 | [`t05`](https://github.com/se-rmutl/engse207-taskboard/tree/t05) | Client–Server / N-Tier: หน้าเว็บ React · API สามชั้น · ฐานข้อมูล แยกเป็นสาม tier | web + api + db | ✅ |
+| T05 จุดเริ่ม | [`t05-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t05-start) | โค้ด v2 พร้อมชุดตรวจของ v3 ทีมแยกเป็นสาม tier ทีละขั้นในแล็บ | app + db | ✅ |
+| T05 ผลของผู้สอน | [`t05`](https://github.com/se-rmutl/engse207-taskboard/tree/t05) | Client–Server / N-Tier: หน้าเว็บ React · API สามชั้น · ฐานข้อมูล แยกเป็นสาม tier | web + api + db | ✅ |
 | T06 | `t06` | N-Tier ชุดเดียวกับ T05 | web + api + db | เช้าวันเรียน T06 |
 | T07 | `t07` | N-Tier ต่อจาก T06 | web + api + db | เช้าวันเรียน T07 |
 | T08 | `t08` | N-Tier บน Cloud (Railway) | web + api + db | เช้าวันเรียน T08 |
@@ -76,14 +77,28 @@ docker compose up -d --build     # วิธีรันและแผนที
   กู้คืนเมื่อโค้ดใน `v2-layered/` พัง: ลอง `git restore v2-layered` ก่อน ถ้ายังไปต่อไม่ได้ ใช้คำสั่งในหัวข้อ “กู้คืน” ของ `v2-layered/RUN.md` เพื่อรับโค้ดที่ผู้สอนแยกชั้นแล้ว (tag `v2-layered`) แล้วจดในบันทึกแล็บ
   อย่าสั่งบรรทัด `curl … | tar …` ข้างบนซ้ำหลังเริ่มตัดแล้ว เพราะจะเขียน `server.js` กลับเป็น v1
 
-- T05: ตัวแทนทีมสร้างโฟลเดอร์ `v3-ntier/` ที่ราก repo ทีม (v1 และ v2 อยู่ตามเดิม) แล้วคนอื่น `git pull`
+- T05: ตัวแทนทีมสร้างโฟลเดอร์ `v3-ntier/` ที่ราก repo ทีม (v1 และ v2 อยู่ตามเดิม) แล้วคนอื่น `git pull` · โค้ดที่ได้ยังเป็น v2 ทีมแยกเป็นสาม tier ในโฟลเดอร์นี้ตาม[เอกสารทีละขั้น](https://se-rmutl.github.io/engse207/notes/t05-steps.html) · ถ้าใน repo ทีมมี `v3-ntier/` อยู่แล้ว ไม่ต้องสั่ง
+
+  ทีมที่ `v2-layered/` ใช้งานได้ เริ่มจากโค้ดของทีมเอง แล้วรับเฉพาะเครื่องมือของครั้งนี้
+
+  ```bash
+  cp -R v2-layered v3-ntier && rm -f v3-ntier/.env
+  curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05-start.tar.gz \
+    | tar -xz -C v3-ntier --strip-components=1 \
+      engse207-taskboard-t05-start/tools engse207-taskboard-t05-start/RUN.md engse207-taskboard-t05-start/.env.example
+  git add v3-ntier && git commit -m "t05: เริ่มจากโค้ด v2" && git push
+  ```
+
+  ทีมที่ `v2-layered/` ยังไม่เสร็จ รับโค้ด v2 ของผู้สอนทั้งชุด
 
   ```bash
   mkdir -p v3-ntier
-  curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05.tar.gz \
+  curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05-start.tar.gz \
     | tar -xz -C v3-ntier --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
-  git add v3-ntier && git commit -m "t05: เพิ่มโค้ด Task Board v3 n-tier" && git push
+  git add v3-ntier && git commit -m "t05: เริ่มจากโค้ด v2" && git push
   ```
+
+  ไปต่อไม่ได้และเวลาใกล้หมด: รับ v3 ที่ผู้สอนทำเสร็จแล้วจาก branch `t05` ตามหัวข้อ “กู้คืน” ของ `v3-ntier/RUN.md` แล้วจดในบันทึกแล็บ
 
 ## tag
 
@@ -101,6 +116,6 @@ branch เดินหน้าต่อได้ (เช่น ปรับ REA
 ## สำหรับผู้สอน
 
 - ทดสอบ branch ใหม่ทุกครั้ง: clean clone → `docker compose up -d --build` → seed → กรณีปกติ/ผิดพลาด → restart แล้วข้อมูลยังอยู่
-- ก่อนคาบที่ใช้ iMac ห้องแล็บ ดึง image ไว้ล่วงหน้า: `docker pull node:24-alpine` และ `docker pull postgres:16-alpine`
+- ก่อนคาบที่ใช้ iMac ห้องแล็บ ดึง image ไว้ล่วงหน้า: `docker pull node:24-alpine` `docker pull postgres:16-alpine` และ `docker pull nginx:alpine` (ใช้ใน T05)
 - push branch ของครั้งถัดไปเช้าวันเรียน · แก้บั๊กหลังแจกที่ branch ที่พบ แล้ว merge ต่อไปยัง branch ถัดไป
 - ห้าม commit ค่าลับจริง ค่าใน `.env.example` เป็นค่าสำหรับเครื่องพัฒนาเท่านั้น
