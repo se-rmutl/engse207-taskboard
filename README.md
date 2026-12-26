@@ -3,7 +3,7 @@
 ระบบจัดการงานของทีมผู้ให้บริการซอฟต์แวร์ขนาดเล็ก ใช้ระบบเดียวตลอดภาคเรียน 2/2569 ของรายวิชา ENGSE207 สถาปัตยกรรมซอฟต์แวร์
 ระบบจะ **โตจากเล็กไปใหญ่** ทีละสถาปัตยกรรม เพื่อให้เห็นว่าแต่ละแบบแก้ปัญหาอะไร และสร้างปัญหาใหม่อะไร
 
-repo นี้เก็บ **starter ของแต่ละครั้งเรียน** และสิ่งที่ผู้สอนสาธิตในห้อง **หนึ่ง branch ต่อหนึ่งครั้ง**
+repo นี้เก็บ **starter ของแต่ละครั้งเรียน** และสิ่งที่ผู้สอนสาธิตในห้อง **หนึ่ง branch ต่อหนึ่งครั้ง** (ครั้งที่ 4 มีสอง คือจุดเริ่มกับผลของผู้สอน)
 หน้านี้ (`main`) เป็นแผนที่ ไม่มีโค้ดระบบ · เลือก branch ของครั้งที่ต้องการจากเมนู branch ด้านบน หรือจากตารางด้านล่าง
 เมื่อเปลี่ยน branch แล้ว README ของ branch นั้นบอกว่าครั้งนั้นเปลี่ยนอะไรจากครั้งก่อน ทำอะไรในห้อง และวิธีลองบนเครื่อง
 
@@ -15,7 +15,8 @@ repo นี้เก็บ **starter ของแต่ละครั้งเ�
 |---|---|---|---|---|
 | T02 | [`t02`](https://github.com/se-rmutl/engse207-taskboard/tree/t02) | Monolith: Express ตัวเดียวทำทุกอย่าง | app + db | ✅ |
 | T03 | [`t03`](https://github.com/se-rmutl/engse207-taskboard/tree/t03) | Monolith ต่อจาก T02 (รวมผลแก้กฎชื่องาน) | app + db | ✅ |
-| T04 | [`t04`](https://github.com/se-rmutl/engse207-taskboard/tree/t04) | Layered + Modular Monolith: แยกชั้น routes · services · repositories ในโปรแกรมเดียว | app + db | ✅ |
+| T04 จุดเริ่ม | [`t04-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t04-start) | โค้ด v1 พร้อมชุดตรวจ ทีมตัดเป็นสามชั้นทีละขั้นในแล็บ | app + db | ✅ |
+| T04 ผลของผู้สอน | [`t04`](https://github.com/se-rmutl/engse207-taskboard/tree/t04) | Layered + Modular Monolith: แยกชั้น routes · services · repositories ในโปรแกรมเดียว | app + db | ✅ |
 | T05 | [`t05`](https://github.com/se-rmutl/engse207-taskboard/tree/t05) | Client–Server / N-Tier: หน้าเว็บ React · API สามชั้น · ฐานข้อมูล แยกเป็นสาม tier | web + api + db | ✅ |
 | T06 | `t06` | N-Tier ชุดเดียวกับ T05 | web + api + db | เช้าวันเรียน T06 |
 | T07 | `t07` | N-Tier ต่อจาก T06 | web + api + db | เช้าวันเรียน T07 |
@@ -63,16 +64,17 @@ docker compose up -d --build     # วิธีรันและแผนที
   docker compose up -d --build
   ```
 
-- T04: ตัวแทนทีมสร้างโฟลเดอร์ `v2-layered/` ที่ราก repo ทีม (โค้ด v1 อยู่ที่รากตามเดิม) แล้วคนอื่น `git pull` · วิธีตรวจผลอยู่ในใบงาน T04
+- T04: ตัวแทนทีมสร้างโฟลเดอร์ `v2-layered/` ที่ราก repo ทีม (โค้ด v1 อยู่ที่รากตามเดิม) แล้วคนอื่น `git pull` · โค้ดที่ได้ยังเป็น v1 ทีมตัดเป็นสามชั้นในโฟลเดอร์นี้ตาม[เอกสารทีละขั้น](https://se-rmutl.github.io/engse207/notes/t04-steps.html) · ถ้าใน repo ทีมมี `v2-layered/` อยู่แล้ว ไม่ต้องสั่ง
 
   ```bash
   mkdir -p v2-layered
-  curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v2-layered.tar.gz \
+  curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t04-start.tar.gz \
     | tar -xz -C v2-layered --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
-  git add v2-layered && git commit -m "t04: เพิ่มโค้ด Task Board v2 layered" && git push
+  git add v2-layered && git commit -m "t04: เริ่มจากโค้ด v1" && git push
   ```
 
-  กู้คืนเมื่อโค้ดใน `v2-layered/` พัง: ลอง `git restore v2-layered` ก่อน ถ้ายังไม่ได้ ให้รันบรรทัด `curl … | tar …` ซ้ำ แล้วจดในบันทึกแล็บ
+  กู้คืนเมื่อโค้ดใน `v2-layered/` พัง: ลอง `git restore v2-layered` ก่อน ถ้ายังไปต่อไม่ได้ ใช้คำสั่งในหัวข้อ “กู้คืน” ของ `v2-layered/RUN.md` เพื่อรับโค้ดที่ผู้สอนแยกชั้นแล้ว (tag `v2-layered`) แล้วจดในบันทึกแล็บ
+  อย่าสั่งบรรทัด `curl … | tar …` ข้างบนซ้ำหลังเริ่มตัดแล้ว เพราะจะเขียน `server.js` กลับเป็น v1
 
 - T05: ตัวแทนทีมสร้างโฟลเดอร์ `v3-ntier/` ที่ราก repo ทีม (v1 และ v2 อยู่ตามเดิม) แล้วคนอื่น `git pull`
 
@@ -92,7 +94,7 @@ branch เดินหน้าต่อได้ (เช่น ปรับ REA
 |---|---|
 | `v1-monolith` | `t02` วันแจก |
 | `v1-monolith-t03` | `t03` วันแจก |
-| `v2-layered` | `t04` วันแจก (รวมผลที่ผู้สอนสาธิตย้าย "แก้ชื่องาน" แล้ว) |
+| `v2-layered` | `t04` วันแจก · ผลที่ผู้สอนแยกชั้นแล้ว ใช้เทียบและกู้คืน |
 
 ประวัติการเปลี่ยนแต่ละครั้งอยู่ใน [CHANGES.md](CHANGES.md)
 
