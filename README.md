@@ -16,6 +16,7 @@
 |---|---|
 | `tools/check/run.sh` | ตรวจ api ที่พอร์ต 3003 และเพิ่มกรณีที่ 20 เรื่อง CORS |
 | `RUN.md` | แผนที่ห้าขั้น อาการที่พบบ่อย และวิธีกู้คืน |
+| `web/` | Vite ที่ตั้งค่าไว้แล้ว ใช้เป็น web server ตั้งแต่ขั้นที่ 2 ยังไม่มีหน้าเว็บ |
 | `.env.example` | ตัดพอร์ตออก เพราะพอร์ตของ v3 เขียนใน `docker-compose.yml` ตรง ๆ |
 
 ## ในครั้งนี้
@@ -33,7 +34,8 @@
 cp -R v2-layered v3-ntier && rm -f v3-ntier/.env
 curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05-start.tar.gz \
   | tar -xz -C v3-ntier --strip-components=1 \
-    engse207-taskboard-t05-start/tools engse207-taskboard-t05-start/RUN.md engse207-taskboard-t05-start/.env.example
+    engse207-taskboard-t05-start/tools engse207-taskboard-t05-start/web \
+    engse207-taskboard-t05-start/RUN.md engse207-taskboard-t05-start/.env.example
 ```
 
 ทีมที่ `v2-layered/` ยังไม่เสร็จ รับทั้งชุด
