@@ -36,7 +36,6 @@ flow ที่ย้ายแล้ว: ดูงาน · สร้างงา
 ## ในครั้งนี้
 
 - ทีมเริ่มจาก [`t04-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t04-start) แล้วตัดเป็นสามชั้นทีละขั้นด้วยตัวเอง ทำเสร็จแล้วจึงเปิด branch นี้เทียบ
-- ทีมที่รับโค้ดของ branch นี้ไปแล้ว ใช้โฟลเดอร์ `v2-layered/` เดิมต่อได้
 - เอกสารทีละขั้น: https://se-rmutl.github.io/engse207/notes/t04-steps.html
 - ใบงาน: https://se-rmutl.github.io/engse207/handouts/t04-worksheet.html
 - เอกสาร: https://se-rmutl.github.io/engse207/notes/t04.html
