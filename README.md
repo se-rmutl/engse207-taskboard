@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| ครั้งเรียน | T05 Client–Server และ N-Tier |
+| ครั้งเรียน | T05 จาก v2 Layered ไปเป็น v3 N-Tier |
 | โค้ด | เหมือน [`t04`](https://github.com/se-rmutl/engse207-taskboard/tree/t04) ทุกไฟล์ใน `app/` และ `db/` |
 | ใน repo ทีม | โฟลเดอร์ `v3-ntier/` · v1 ที่รากและ `v2-layered/` ไม่แตะ |
 
