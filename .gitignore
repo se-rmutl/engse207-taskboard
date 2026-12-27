@@ -1,0 +1,10 @@
+# main เป็นหน้าแผนที่ ไม่มีโค้ดระบบ
+# กันไฟล์ที่ค้างในเครื่องหลังสลับมาจาก branch ของแต่ละครั้ง
+node_modules/
+dist/
+build/
+.vite/
+.env
+.env.*
+!.env.example
+.DS_Store
