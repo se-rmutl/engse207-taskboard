@@ -28,22 +28,27 @@
 
 ตัวแทนทีมทำคนเดียว ที่โฟลเดอร์ราก repo ทีม แล้วคนอื่น `git pull`
 
-ทีมที่มี `v2-layered/` ซึ่งใช้งานได้ ให้เริ่มจากโค้ดของทีมเอง แล้วรับเฉพาะเครื่องมือของครั้งนี้
-
-```bash
-cp -R v2-layered v3-ntier && rm -f v3-ntier/.env
-curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05-start.tar.gz \
-  | tar -xz -C v3-ntier --strip-components=1 \
-    engse207-taskboard-t05-start/tools engse207-taskboard-t05-start/web \
-    engse207-taskboard-t05-start/RUN.md engse207-taskboard-t05-start/.env.example
-```
-
-ทีมที่ `v2-layered/` ยังไม่เสร็จ รับทั้งชุด
+ทุกทีมเริ่มจากโค้ดชุดนี้เหมือนกัน ผลของแต่ละขั้นจึงตรงกับเอกสาร ไม่ใช้ `v2-layered/` ของทีม · ถ้ามี `v3-ntier/` อยู่แล้ว ห้ามสั่งซ้ำ
 
 ```bash
 mkdir -p v3-ntier
 curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05-start.tar.gz \
   | tar -xz -C v3-ntier --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
+git add v3-ntier && git commit -m "t05: เริ่มจากโค้ด v2" && git push
+```
+
+SEC2 มี `v3-ntier/` จากในคาบแล้ว งานรอบสอง (L05b) ใช้โค้ดชุดนี้ในโฟลเดอร์ `v3-steps/` ตามคำสั่งใน[ใบงาน T05 รอบสอง](https://se-rmutl.github.io/engse207/handouts/t05-sec2-steps-worksheet.html)
+
+## ทดลองบนเครื่อง (ไม่ต้องส่ง)
+
+ตอนเริ่มยังเป็น v2 จึงเปิดที่พอร์ต 3002 และ 5442 เหมือน `v2-layered/` ปิดระบบนั้นก่อน
+
+```bash
+git clone https://github.com/se-rmutl/engse207-taskboard.git      # ถ้ายังไม่มี
+cd engse207-taskboard
+git switch t05-start
+docker compose up -d --build                          # เปิด http://localhost:3002
+BASE=http://localhost:3002 bash tools/check/run.sh    # ต้องได้ PASS 19/20 (กรณีที่ 20 เรื่อง CORS ยังไม่ผ่าน)
 ```
 
 ---
