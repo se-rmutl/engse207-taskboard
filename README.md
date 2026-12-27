@@ -10,7 +10,7 @@
 | container | `app` (Node.js + Express) · `db` (PostgreSQL 16) |
 | port | หน้าเว็บและ API http://localhost:3000 · ฐานข้อมูล 5433 |
 | ต่อจาก | [`t02`](https://github.com/se-rmutl/engse207-taskboard/tree/t02) |
-| ครั้งถัดไป | `t04` Layered + Modular Monolith (เปิดเช้าวันเรียน T04) |
+| ครั้งถัดไป | [`t04-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t04-start) จุดเริ่มของครั้งที่ 4 · ผลของผู้สอนอยู่ที่ [`t04`](https://github.com/se-rmutl/engse207-taskboard/tree/t04) |
 
 ## เปลี่ยนจาก t02
 
