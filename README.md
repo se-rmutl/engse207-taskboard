@@ -30,7 +30,7 @@
 
 ## รับโค้ดเข้า repo ทีม
 
-ตัวแทนทีมทำคนเดียว ที่โฟลเดอร์ราก repo ทีม แล้วคนอื่น `git pull`
+ตัวแทนทีมทำคนเดียว ที่โฟลเดอร์ราก repo ทีม แล้วคนอื่น `git pull` · ถ้ามี `v2-layered/` อยู่แล้ว ห้ามสั่งซ้ำ เพราะจะเขียน `server.js` กลับเป็น v1
 
 ```bash
 mkdir -p v2-layered
@@ -38,6 +38,8 @@ curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t04
   | tar -xz -C v2-layered --strip-components=1 --exclude='*/README.md' --exclude='*/.taskboard'
 git add v2-layered && git commit -m "t04: เริ่มจากโค้ด v1" && git push
 ```
+
+SEC2 มี `v2-layered/` จากในคาบแล้ว งานรอบสอง (L04b) ใช้โค้ดชุดนี้ในโฟลเดอร์ `v2-steps/` ตามคำสั่งใน[ใบงาน T04 รอบสอง](https://se-rmutl.github.io/engse207/handouts/t04-sec2-worksheet.html)
 
 ## ทดลองบนเครื่อง (ไม่ต้องส่ง)
 
