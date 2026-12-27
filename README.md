@@ -36,6 +36,7 @@ flow ที่ย้ายแล้ว: ดูงาน · สร้างงา
 ## ในครั้งนี้
 
 - ทีมเริ่มจาก [`t04-start`](https://github.com/se-rmutl/engse207-taskboard/tree/t04-start) แล้วตัดเป็นสามชั้นทีละขั้นด้วยตัวเอง ทำเสร็จแล้วจึงเปิด branch นี้เทียบ
+- SEC2 รับโค้ดชุดนี้ (tag `v2-layered`) ในคาบ แล้วตัดเองในรอบสองที่โฟลเดอร์ `v2-steps/` · [ใบงานในคาบของ SEC2](https://se-rmutl.github.io/engse207/handouts/t04-sec2-lab-worksheet.html) · [ใบงานรอบสอง](https://se-rmutl.github.io/engse207/handouts/t04-sec2-worksheet.html)
 - เอกสารทีละขั้น: https://se-rmutl.github.io/engse207/notes/t04-steps.html
 - ใบงาน: https://se-rmutl.github.io/engse207/handouts/t04-worksheet.html
 - เอกสาร: https://se-rmutl.github.io/engse207/notes/t04.html
