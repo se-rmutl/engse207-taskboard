@@ -33,6 +33,8 @@ Vite ทำหน้าที่ web server ตั้งแต่ขั้นท
 
 ## 3. พอร์ต
 
+ตอนเริ่ม (ก่อนขั้นที่ 1) ยังเป็น v2 จึงใช้พอร์ต 3002 และ 5442 เหมือน `v2-layered/` ให้ปิดระบบนั้นก่อน แล้ววัดค่าฐานด้วย `BASE=http://localhost:3002 bash tools/check/run.sh` ต้องได้ 19/20 · ตั้งแต่ขั้นที่ 1 api และ db ใช้พอร์ตในตาราง ส่วน web เริ่มใช้ในขั้นที่ 2
+
 | ชิ้น | เครื่องเรา | ใน container |
 |---|---|---|
 | web | 5173 | 5173 |
@@ -58,7 +60,7 @@ bash tools/check/run.sh
 | `Failed to fetch` และ Console มีคำว่า `CORS policy` | api ไม่ได้อนุญาต origin ของหน้านี้ | ปกติในขั้นที่ 3 · ถ้าทำขั้นที่ 4 แล้วยังเป็น ดูว่าเปิดด้วย `localhost:5173` ไม่ใช่ `127.0.0.1` |
 | `Failed to fetch` และ Console มีคำว่า `ERR_CONNECTION_REFUSED` | api ไม่ได้รัน หรือพอร์ตใน `web/app.js` ผิด | `docker compose ps -a` แล้วดู `docker compose logs api` |
 | ทั้งหน้า 5173 เปิดไม่ได้ ขึ้น 404 | โฟลเดอร์ `web` ไม่มี `index.html` | ไฟล์ต้องอยู่ที่ `web/index.html` ไม่ใช่ `web/public/index.html` |
-| `mv` ขึ้น `web/: No such file or directory` | ยังไม่ได้รับโฟลเดอร์ `web` | สั่งคำสั่งรับเครื่องมือในใบงานส่วน A อีกครั้ง |
+| `mv` ขึ้น `web/: No such file or directory` | ไม่มีโฟลเดอร์ `web` หรือไม่ได้อยู่ใน `v3-ntier/` | `pwd` ดูว่าอยู่ใน `v3-ntier/` · ถ้าเผลอลบ สั่ง `git restore web` |
 | `Cannot find module` ใน log ของ api | ย้ายโฟลเดอร์แล้วยังไม่ได้ build ใหม่ | `docker compose up -d --build` |
 | `port is already allocated` | มีระบบอื่นใช้พอร์ตนั้น | `docker ps` ดูว่าใครใช้ แล้ว `docker compose down` ในโฟลเดอร์นั้น |
 
