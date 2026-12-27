@@ -77,20 +77,7 @@ docker compose up -d --build     # วิธีรันและแผนที
   กู้คืนเมื่อโค้ดใน `v2-layered/` พัง: ลอง `git restore v2-layered` ก่อน ถ้ายังไปต่อไม่ได้ ใช้คำสั่งในหัวข้อ “กู้คืน” ของ `v2-layered/RUN.md` เพื่อรับโค้ดที่ผู้สอนแยกชั้นแล้ว (tag `v2-layered`) แล้วจดในบันทึกแล็บ
   อย่าสั่งบรรทัด `curl … | tar …` ข้างบนซ้ำหลังเริ่มตัดแล้ว เพราะจะเขียน `server.js` กลับเป็น v1
 
-- T05: ตัวแทนทีมสร้างโฟลเดอร์ `v3-ntier/` ที่ราก repo ทีม (v1 และ v2 อยู่ตามเดิม) แล้วคนอื่น `git pull` · โค้ดที่ได้ยังเป็น v2 ทีมแยกเป็นสาม tier ในโฟลเดอร์นี้ตาม[เอกสารทีละขั้น](https://se-rmutl.github.io/engse207/notes/t05-steps.html) · ถ้าใน repo ทีมมี `v3-ntier/` อยู่แล้ว ไม่ต้องสั่ง
-
-  ทีมที่ `v2-layered/` ใช้งานได้ เริ่มจากโค้ดของทีมเอง แล้วรับเฉพาะเครื่องมือของครั้งนี้
-
-  ```bash
-  cp -R v2-layered v3-ntier && rm -f v3-ntier/.env
-  curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/heads/t05-start.tar.gz \
-    | tar -xz -C v3-ntier --strip-components=1 \
-      engse207-taskboard-t05-start/tools engse207-taskboard-t05-start/web \
-      engse207-taskboard-t05-start/RUN.md engse207-taskboard-t05-start/.env.example
-  git add v3-ntier && git commit -m "t05: เริ่มจากโค้ด v2" && git push
-  ```
-
-  ทีมที่ `v2-layered/` ยังไม่เสร็จ รับโค้ด v2 ของผู้สอนทั้งชุด
+- T05: ตัวแทนทีมสร้างโฟลเดอร์ `v3-ntier/` ที่ราก repo ทีม (v1 และ v2 อยู่ตามเดิม) แล้วคนอื่น `git pull` · **ทุกทีมเริ่มจากโค้ด v2 ชุดเดียวกันที่ผู้สอนเตรียมไว้** ผลของแต่ละขั้นจึงตรงกับ[เอกสารทีละขั้น](https://se-rmutl.github.io/engse207/notes/t05-steps.html) ไม่ใช้ `v2-layered/` ของทีม · ถ้าใน repo ทีมมี `v3-ntier/` อยู่แล้ว ไม่ต้องสั่ง
 
   ```bash
   mkdir -p v3-ntier
@@ -100,6 +87,15 @@ docker compose up -d --build     # วิธีรันและแผนที
   ```
 
   ไปต่อไม่ได้และเวลาใกล้หมด: รับ v3 ที่ผู้สอนทำเสร็จแล้วจาก branch `t05` ตามหัวข้อ “กู้คืน” ของ `v3-ntier/RUN.md` แล้วจดในบันทึกแล็บ
+
+### SEC2 ในครั้งที่ 4 และ 5
+
+SEC2 รับโค้ดที่ผู้สอนแยกเสร็จแล้วในคาบ (tag `v2-layered` เป็น `v2-layered/` และ branch `t05` เป็น `v3-ntier/`) แล้วตัดเองในรอบสองนอกคาบ โดยใช้โฟลเดอร์ใหม่ อย่าสั่งสองคำสั่งข้างบนซ้ำ เพราะจะทับงานเดิมของทีม
+
+| งาน | รับโค้ดจาก | โฟลเดอร์ใน repo ทีม | คำสั่งอยู่ในใบงาน |
+|---|---|---|---|
+| L04b | `t04-start` | `v2-steps/` | [T04 รอบสอง](https://se-rmutl.github.io/engse207/handouts/t04-sec2-worksheet.html) |
+| L05b | `t05-start` | `v3-steps/` | [T05 รอบสอง](https://se-rmutl.github.io/engse207/handouts/t05-sec2-steps-worksheet.html) |
 
 ## tag
 
