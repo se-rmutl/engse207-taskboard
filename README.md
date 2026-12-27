@@ -31,6 +31,7 @@
 
 - **ผู้สอนอธิบาย:** แผนภาพ C4 · หน้าเว็บรันในเบราว์เซอร์แล้วเรียก API เอง · origin และ CORS
 - **นักศึกษาทำ:** แยก v2 เป็น v3 ทีละขั้น · ทดลองหยุด api และย้ายพอร์ต · วาด C4 Container · เลือกจำนวน tier ให้เข้ากับโจทย์
+- SEC2 รับโค้ดชุดนี้เป็น `v3-ntier/` ในคาบ แล้วแยกเองในรอบสองที่โฟลเดอร์ `v3-steps/` · [ใบงานในคาบของ SEC2](https://se-rmutl.github.io/engse207/handouts/t05-sec2-worksheet.html) · [ใบงานรอบสอง](https://se-rmutl.github.io/engse207/handouts/t05-sec2-steps-worksheet.html)
 - เอกสารทีละขั้น: https://se-rmutl.github.io/engse207/notes/t05-steps.html
 - ใบงาน: https://se-rmutl.github.io/engse207/handouts/t05-worksheet.html
 
@@ -48,7 +49,7 @@ bash tools/check/run.sh          # ต้องได้ PASS 20/20
 
 ## รับโค้ดเข้า repo ทีม
 
-ใช้เมื่อ **กู้คืน** เท่านั้น คือทำทีละขั้นแล้วไปต่อไม่ได้ และเวลาใกล้หมด ตัวแทนทีมทำคนเดียว ที่โฟลเดอร์ราก repo ทีม แล้วจดในบันทึกแล็บว่ากู้คืนตั้งแต่ขั้นใด
+ทีมที่แยกเองใช้เมื่อ **กู้คืน** เท่านั้น คือทำทีละขั้นแล้วไปต่อไม่ได้ และเวลาใกล้หมด ตัวแทนทีมทำคนเดียว ที่โฟลเดอร์ราก repo ทีม แล้วจดในบันทึกแล็บว่ากู้คืนตั้งแต่ขั้นใด
 
 ```bash
 (cd v3-ntier && docker compose down)
