@@ -11,7 +11,7 @@
 | port | หน้าเว็บและ API http://localhost:3002 · ฐานข้อมูล 5442 (ไม่ชนกับ v1 ที่ 3000/5433 เปิดพร้อมกันได้) |
 | ใน repo ทีม | โฟลเดอร์ `v2-layered/` · โค้ด v1 อยู่ที่รากของ repo ทีมตามเดิม |
 | ต่อจาก | [`t03`](https://github.com/se-rmutl/engse207-taskboard/tree/t03) |
-| ครั้งถัดไป | [`t05`](https://github.com/se-rmutl/engse207-taskboard/tree/t05) Client–Server / N-Tier |
+| ครั้งถัดไป | [`t05`](https://github.com/se-rmutl/engse207-taskboard/tree/t05) N-Tier |
 
 ## เปลี่ยนจาก t03
 
